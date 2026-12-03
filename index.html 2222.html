@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DormStarter · Starter Kits</title>
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#183D32">
+<meta name="description" content="DormStarter: customizable starter kits for students moving into dorms and student flats in Leipzig.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, warm European lifestyle retailer, confident and helpful
+   IDEA: a furnished room waiting for you, delivered in a box
+   PICTURE: illustrated dorm room with a DormStarter box; drawn product scenes per kit
+   COLOUR and TYPE: off-white, forest green ink, sage accents, beige and grey bands; Manrope + Inter
+   LAYOUT: sticky shop header, hash-routed pages, rounded cards, cart drawer, demo checkout */
+:root{color-scheme:light;--bg:#F7F4EE;--paper:#FFFDF9;--ink:#1F3A2E;--ink2:#4F6258;--mute:#7E8B84;--sage:#8FA98A;--sage2:#A9BFA0;--sagel:#E1E9DC;--beige:#EDE5D7;--grey:#ECEBE7;--line:#E3DDD1;--ok:#2E6B45;--err:#B04A2F;--r:22px;--sh:0 1px 2px rgba(31,58,46,.05),0 14px 34px -14px rgba(31,58,46,.22)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:Manrope,Inter,system-ui,sans-serif;margin:0;line-height:1.08;letter-spacing:-.025em;text-wrap:balance;font-weight:800}
+h1{font-size:clamp(38px,5.4vw,62px)}h2{font-size:clamp(30px,3.6vw,44px)}h3{font-size:21px;font-weight:700;letter-spacing:-.015em}h4{font-size:17px;font-weight:700;letter-spacing:-.01em}
+p{margin:0}a{color:inherit}svg{display:block;max-width:100%}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sage);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,18px)}
+.band{padding:clamp(60px,8vw,112px) 0}.band.tight{padding:clamp(44px,5vw,76px) 0}
+.beige{background:var(--beige)}.grey{background:var(--grey)}.sagebg{background:var(--sagel)}.forest{background:var(--ink);color:#F2EFE7}
+.kick{display:block;font-weight:600;font-size:15px;color:#5E7D59;margin-bottom:14px}.forest .kick{color:var(--sage2)}
+.lead{font-size:18px;color:var(--ink2);max-width:60ch;margin-top:18px}.forest .lead{color:#C9D3CA}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;margin-bottom:44px;flex-wrap:wrap}.sh .lead{margin-top:14px}
+.muted{color:var(--mute);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:1.5px solid transparent;font-weight:600;font-size:16px;text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s,color .2s;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.primary{background:var(--ink);color:#fff}.primary:hover{background:#2B4C3D;box-shadow:0 10px 24px -10px rgba(31,58,46,.6)}
+.ghost{border-color:var(--ink);background:transparent;color:var(--ink)}.ghost:hover{background:var(--ink);color:#fff}
+.light{background:#F4F1EA;color:var(--ink)}.light:hover{background:#fff}
+.sm{min-height:44px;padding:0 18px;font-size:15px}.wide{width:100%}
+.arrow{transition:transform .25s}.btn:hover .arrow{transform:translateX(3px)}
+
+/* header */
+.top{position:sticky;top:0;z-index:40;background:rgba(247,244,238,.88);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .25s}
+.top.scrolled{border-color:var(--line)}
+.nav{display:flex;align-items:center;gap:20px;height:74px}
+.logo{display:flex;align-items:center;gap:10px;font:800 21px Manrope,sans-serif;text-decoration:none;letter-spacing:-.03em}
+.logo .brandlogo{height:32px;width:auto;flex:none}footer .logo .brandlogo{height:30px}
+@media(max-width:400px){.logo .brandlogo{height:28px}}
+.links{display:flex;gap:2px;margin-left:auto}
+.links a{text-decoration:none;padding:10px 15px;border-radius:999px;font-weight:500;font-size:15px;color:var(--ink2);transition:background .2s,color .2s}
+.links a:hover{background:var(--grey);color:var(--ink)}.links a.on{color:var(--ink);background:var(--sagel)}
+.iconbtn{position:relative;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;transition:border-color .2s,transform .2s}
+.iconbtn:hover{border-color:var(--ink)}
+.badge{position:absolute;top:-3px;right:-3px;min-width:21px;height:21px;padding:0 6px;border-radius:11px;background:var(--ink);color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center;border:2px solid var(--bg)}
+.badge[hidden]{display:none}.bump{animation:pop .45s}
+.menu{display:none}
+@media(max-width:920px){.links{position:absolute;top:74px;left:0;right:0;flex-direction:column;background:var(--bg);padding:10px max(4vw,18px) 22px;border-bottom:1px solid var(--line);display:none;box-shadow:0 20px 30px -20px rgba(0,0,0,.2)}.links.open{display:flex}.links a{padding:14px 16px;font-size:17px}.menu{display:grid}.cartbtn{margin-left:auto}}
+
+/* views */
+.view{display:none}.view.on{display:block;animation:fade .45s ease}
+.phead{padding:clamp(44px,6vw,84px) 0 clamp(36px,4vw,56px);background:var(--beige)}
+.crumbs{font-size:14px;color:var(--ink2);margin-bottom:16px}.crumbs a{text-decoration:none}.crumbs a:hover{text-decoration:underline}
+
+/* hero */
+.hero{padding:clamp(28px,4vw,60px) 0 clamp(60px,7vw,100px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr);gap:clamp(30px,5vw,72px);align-items:center}
+.pill{display:inline-flex;gap:10px;align-items:center;padding:7px 16px 7px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:14px;font-weight:500;color:var(--ink2)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 4px var(--sagel)}
+.hero h1{margin:22px 0 0}.hero .lead{font-size:19px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.trust{display:flex;gap:10px 24px;flex-wrap:wrap;margin-top:34px;font-size:14px;color:var(--ink2);padding:0;list-style:none}
+.trust li{display:flex;gap:8px;align-items:center}
+.hart{position:relative;border-radius:32px;overflow:hidden;background:#EFE7DA;box-shadow:var(--sh);aspect-ratio:640/520}
+.hart>svg{width:100%;height:100%}
+.float{position:absolute;background:rgba(255,253,249,.95);border-radius:16px;padding:11px 16px 11px 12px;box-shadow:var(--sh);font-size:14px;line-height:1.35;display:flex;gap:11px;align-items:center;animation:bob 7s ease-in-out infinite}
+.float b{display:block;font-size:14px}.float span{color:var(--ink2);font-size:13px}
+.float .dot{width:34px;height:34px;border-radius:10px;background:var(--sagel);display:grid;place-items:center;flex:none}
+.f1{left:4%;bottom:5%}.f2{right:4%;top:5%;animation-delay:-3.5s}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.f2{display:none}.float{font-size:13px}}
+
+/* benefits */
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:22px}
+.benefit{padding:30px;border-radius:var(--r);background:var(--paper);border:1px solid var(--line)}
+.ico{width:52px;height:52px;border-radius:16px;background:var(--sagel);display:grid;place-items:center;margin-bottom:22px}
+.benefit p,.step p,.val p{color:var(--ink2);margin-top:10px}
+
+/* cards */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--sh)}
+.kimg{aspect-ratio:4/3;overflow:hidden}.kimg svg{width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card:hover .kimg svg{transform:scale(1.045)}
+.kitgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:28px}
+.kit{display:flex;flex-direction:column}
+.kbody{padding:24px 24px 26px;display:flex;flex-direction:column;gap:18px;flex:1}
+.khead{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.kdesc{color:var(--ink2);margin-top:-8px}
+.price{font:800 23px Manrope,sans-serif;white-space:nowrap;letter-spacing:-.02em}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:5px;background:var(--grey);border-radius:16px}
+.tier{border:0;background:transparent;border-radius:12px;padding:8px 4px;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25;transition:background .2s,box-shadow .2s}
+.tier span{font-size:13px;font-weight:500;color:var(--ink2)}.tier b{font-size:15px;white-space:nowrap}
+.tier:hover{background:rgba(255,255,255,.6)}
+.tier[aria-checked=true]{background:var(--paper);box-shadow:0 1px 3px rgba(0,0,0,.08),inset 0 0 0 1.5px var(--ink)}
+.tier[aria-checked=true] span{color:var(--ink);font-weight:600}
+.incl{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:15px;line-height:1.45}
+.incl li{display:flex;gap:10px;align-items:flex-start}.incl li svg{flex:none;margin-top:2px}
+.incl li.no{color:var(--mute)}
+details.cmpd summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--ink2);list-style:none;display:inline-flex;gap:6px;align-items:center;min-height:32px}
+details.cmpd summary::-webkit-details-marker{display:none}
+details.cmpd summary svg{transition:transform .25s}details.cmpd[open] summary svg{transform:rotate(180deg)}
+.scroll{overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px;line-height:1.4}
+.cmp th,.cmp td{text-align:left;padding:8px 7px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp thead th{font-weight:600;white-space:nowrap}.cmp tbody th{font-weight:500;color:var(--ink2)}
+.cmp .on{background:var(--sagel)}
+.kbody .btn{margin-top:auto}
+.feat .kbody{gap:12px}.feat .from{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:6px}
+
+/* shop chips */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.chips a{text-decoration:none;padding:10px 16px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:14px;font-weight:500;min-height:44px;display:inline-flex;align-items:center;transition:border-color .2s,background .2s}
+.chips a:hover{border-color:var(--ink)}
+
+/* bundles */
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media(max-width:1000px){.bgrid{grid-template-columns:minmax(0,1fr);max-width:560px;margin:0 auto}}
+.bundle{padding:30px;display:flex;flex-direction:column;gap:18px}
+.tag{align-self:flex-start;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--grey);color:var(--ink2)}
+.bsub{color:var(--ink2);margin-top:8px}
+.bprice{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.big{font:800 54px/1 Manrope,sans-serif;letter-spacing:-.04em}
+.was{text-decoration:line-through;color:var(--mute);font-size:18px;white-space:nowrap}
+.save{align-self:flex-start;display:inline-flex;padding:6px 13px;border-radius:999px;background:var(--sagel);color:var(--ok);font-weight:600;font-size:14px;white-space:nowrap}
+.blist{list-style:none;padding:0;margin:0;display:grid;font-size:15px}
+.blist li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.blist li span:last-child{color:var(--mute);white-space:nowrap}
+.bundle .btn{margin-top:auto}
+.bundle.prem{background:var(--ink);color:#F2EFE7;border-color:var(--ink);background-image:radial-gradient(120% 70% at 100% 0%,rgba(169,191,160,.28),transparent 60%)}
+.prem .tag{background:var(--sage2);color:var(--ink)}.prem .bsub{color:#C9D3CA}.prem .was{color:#9DB09F}
+.prem .save{background:rgba(169,191,160,.22);color:#DDE8D8}.prem .blist li{border-color:rgba(255,255,255,.16)}.prem .blist li span:last-child{color:#9DB09F}
+.bintro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:40px;align-items:center;margin-bottom:44px}
+.bintro .art{border-radius:var(--r);overflow:hidden;background:var(--paper);aspect-ratio:4/3}
+@media(max-width:760px){.bintro{grid-template-columns:minmax(0,1fr)}}
+.promo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.promo .art{border-radius:28px;overflow:hidden;background:#2B4C3D;aspect-ratio:4/3}
+.ptiers{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.ptiers span{padding:9px 15px;border-radius:14px;background:rgba(255,255,255,.08);font-size:15px}.ptiers b{color:#fff}.ptiers s{color:#9DB09F;margin-left:6px}
+@media(max-width:800px){.promo{grid-template-columns:minmax(0,1fr)}}
+
+/* extras */
+.xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr));gap:16px}
+.extra{padding:22px;display:flex;flex-direction:column;gap:6px}
+.extra p{color:var(--ink2);font-size:15px}
+.xrow{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:14px;gap:10px}
+.xrow .price{font-size:19px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media(max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{position:relative;padding:28px;background:var(--paper);border-radius:var(--r);border:1px solid var(--line)}
+.step .n{width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 16px Manrope,sans-serif;margin-bottom:22px}
+@media(min-width:981px){.steps .step:not(:last-child)::after{content:"";position:absolute;top:48px;right:-17px;width:14px;height:14px;border-top:2px solid var(--sage);border-right:2px solid var(--sage);transform:rotate(45deg);z-index:1}}
+.bigsteps .step{padding:34px}.bigsteps .step h3{font-size:23px}
+
+/* why */
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:start}
+.pains{display:grid;gap:14px}
+.pain{display:flex;gap:16px;padding:20px 22px;background:var(--paper);border-radius:18px;border:1px solid var(--line)}
+.pain svg{flex:none;margin-top:2px}
+@media(max-width:860px){.why{grid-template-columns:minmax(0,1fr)}}
+
+/* testimonials */
+.quote{padding:30px;border-radius:var(--r);background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;gap:22px}
+.quote blockquote{margin:0;font-size:17px;line-height:1.6}
+.who{display:flex;gap:12px;align-items:center;margin-top:auto}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 16px Manrope,sans-serif;color:var(--ink)}
+.who b{display:block;font-size:15px}.who span{font-size:14px;color:var(--ink2)}
+.stars{display:flex;gap:3px}
+.demo-note{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--ink2);margin-top:28px}
+
+/* cta + footer */
+.cta{border-radius:32px;padding:clamp(36px,6vw,72px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
+@media(max-width:760px){.cta{grid-template-columns:minmax(0,1fr)}}
+footer{background:#183026;color:#C9D3CA;padding:72px 0 36px;font-size:15px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:36px}
+@media(max-width:860px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid>div:first-child{grid-column:1/-1}}
+footer h4{color:#fff;font-size:15px;margin-bottom:16px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+footer a{text-decoration:none;color:#C9D3CA}footer a:hover{color:#fff;text-decoration:underline}
+.social{display:flex;gap:10px;margin-top:22px}
+.social a{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.18);display:grid;place-items:center}
+.social a:hover{background:rgba(255,255,255,.08)}
+.fbot{border-top:1px solid rgba(255,255,255,.12);margin-top:52px;padding-top:24px;display:flex;justify-content:space-between;gap:12px 30px;flex-wrap:wrap;font-size:14px;color:#95A79A}
+
+/* luggage, faq, about */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel{padding:30px;border-radius:var(--r);background:var(--paper);border:1px solid var(--line)}
+.panel.dark{background:var(--ink);color:#F2EFE7;border-color:var(--ink)}
+.ticks{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;align-items:flex-start}.ticks svg{flex:none;margin-top:3px}
+.faq{max-width:820px;display:grid;gap:12px}
+.faq details{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:0 22px}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;font-weight:600;font-size:17px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 26px/1 Inter,sans-serif;color:var(--sage);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 20px;color:var(--ink2)}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:center}
+.story p+p{margin-top:16px}.story p{color:var(--ink2);font-size:17px}
+@media(max-width:860px){.story{grid-template-columns:minmax(0,1fr)}}
+.val{padding:30px;border-radius:var(--r);background:var(--paper);border:1px solid var(--line)}
+
+/* forms */
+.cgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.sticky{position:sticky;top:96px}
+@media(max-width:900px){.sticky{position:static}}
+.form{display:grid;gap:18px}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:600px){.fg{grid-template-columns:minmax(0,1fr)}}
+.f{display:grid;gap:7px;font-size:14px;font-weight:600}
+.f small{font-weight:400;color:var(--mute)}
+.f input,.f select,.f textarea{font:inherit;font-size:16px;font-weight:400;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);min-height:50px;width:100%;transition:border-color .2s,box-shadow .2s}
+.f textarea{min-height:110px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 4px rgba(143,169,138,.3)}
+.f input[readonly]{background:var(--grey);color:var(--ink2)}
+.f .em{font-weight:500;font-size:13px;color:var(--err);display:none}
+.f.err input{border-color:var(--err)}.f.err .em{display:block}
+.fsec{padding:28px;border-radius:var(--r);background:var(--paper);border:1px solid var(--line);display:grid;gap:18px}
+.fsec h3{display:flex;gap:12px;align-items:center}
+.fsec h3 i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--sagel);display:grid;place-items:center;font-size:14px}
+.notice{display:flex;gap:12px;padding:14px 16px;border-radius:14px;background:var(--beige);font-size:14px;color:var(--ink2);line-height:1.5}
+.notice svg{flex:none;margin-top:1px}
+.okmsg{display:none;padding:16px 18px;border-radius:14px;background:var(--sagel);font-size:15px}.okmsg.show{display:block}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:600px){.slots{grid-template-columns:minmax(0,1fr)}}
+.slot{position:relative}.slot input{position:absolute;opacity:0;pointer-events:none}
+.slot span{display:flex;flex-direction:column;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-size:14px;font-weight:600;cursor:pointer;min-height:50px;justify-content:center;line-height:1.3}
+.slot small{font-weight:400;color:var(--mute);font-size:13px}
+.slot input:checked+span{border-color:var(--ink);background:var(--sagel)}
+.slot input:focus-visible+span{box-shadow:0 0 0 4px rgba(143,169,138,.35)}
+
+/* cart */
+.scrim{position:fixed;inset:0;background:rgba(20,32,26,.4);opacity:0;pointer-events:none;transition:opacity .3s;z-index:60}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);z-index:61;transform:translateX(102%);transition:transform .45s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column;box-shadow:-24px 0 60px -24px rgba(0,0,0,.3);visibility:hidden}
+body.cart-open .scrim{opacity:1;pointer-events:auto}body.cart-open .drawer{transform:none;visibility:visible}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid var(--line)}
+.dlines{flex:1;overflow:auto;padding:4px 24px 16px}
+.dfoot{padding:20px 24px 24px;border-top:1px solid var(--line);background:var(--paper);display:grid;gap:14px}
+.dfoot .btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.line{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.line:last-of-type{border-bottom:0}
+.thumb{width:64px;height:64px;border-radius:14px;overflow:hidden;display:grid;place-items:center}
+.thumb svg{width:100%;height:100%}.thumb .ini{font:800 22px Manrope,sans-serif;color:var(--ink)}
+.lname{font-weight:600;line-height:1.35}.lsub{font-size:14px;color:var(--ink2)}
+.lctl{display:flex;align-items:center;gap:14px;margin-top:10px;flex-wrap:wrap}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--paper)}
+.qty button{width:38px;height:38px;border:0;background:none;border-radius:50%;font-size:18px;line-height:1;display:grid;place-items:center}
+.qty button:hover{background:var(--grey)}.qty span{min-width:24px;text-align:center;font-weight:600;font-size:15px}
+.lprice{text-align:right;font-weight:700;white-space:nowrap}
+.lprice small{display:block;font-weight:600;color:var(--ok);font-size:13px}
+.rm{border:0;background:none;color:var(--mute);font-size:14px;text-decoration:underline;padding:8px 2px;min-height:38px}.rm:hover{color:var(--err)}
+.sum{display:grid;gap:9px;font-size:15px}
+.sum>div{display:flex;justify-content:space-between;gap:14px}.sum>div span:last-child{white-space:nowrap;font-weight:500}
+.sum .disc{color:var(--ok)}
+.sum .tot{font:800 21px Manrope,sans-serif;padding-top:12px;border-top:1px solid var(--line);margin-top:4px;letter-spacing:-.02em}
+.sum .tot span:last-child{font-weight:800}
+.saved{font-size:14px;color:var(--ok);font-weight:500}
+.hint{display:flex;gap:10px;background:var(--sagel);border-radius:14px;padding:13px 15px;font-size:14px;line-height:1.5;margin-top:14px}.hint svg{flex:none;margin-top:2px}
+.empty{text-align:center;padding:36px 8px}.empty .art{width:200px;margin:0 auto 16px}
+.empty p{color:var(--ink2);margin:8px 0 22px}
+.cartbar{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:45;background:var(--ink);color:#fff;border-radius:999px;padding:8px 8px 8px 22px;display:flex;align-items:center;gap:18px;box-shadow:0 18px 40px -14px rgba(0,0,0,.45);transition:transform .45s cubic-bezier(.2,.7,.2,1);width:max-content;max-width:calc(100% - 28px);font-size:15px}
+.cartbar{visibility:hidden}.cartbar.show{transform:translate(-50%,0);visibility:visible}.cartbar b{font-weight:700}
+.cartbar .btn{min-height:44px}
+.toast{position:fixed;left:50%;top:88px;transform:translate(-50%,-20px);opacity:0;z-index:70;background:var(--paper);border:1px solid var(--line);box-shadow:var(--sh);border-radius:14px;padding:12px 18px;font-size:15px;font-weight:500;display:flex;gap:10px;align-items:center;transition:opacity .3s,transform .3s;pointer-events:none;max-width:calc(100% - 28px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* confirmation */
+.confirm{max-width:860px;margin:0 auto}
+.chk{width:92px;height:92px;border-radius:50%;background:var(--sagel);display:grid;place-items:center;margin:0 auto 26px;animation:pop .7s cubic-bezier(.2,.7,.2,1.4)}
+.chk path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .6s .35s forwards}
+.ctop{text-align:center}.ctop .lead{margin:16px auto 0}
+.onum{display:inline-flex;margin-top:22px;padding:8px 16px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-weight:600;font-size:15px}
+.ogrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+@media(max-width:760px){.ogrid{grid-template-columns:minmax(0,1fr)}}
+.ogrid .panel{padding:22px}.ogrid .panel span{display:block;font-size:14px;color:var(--ink2);margin-bottom:6px}.ogrid .panel b{font-size:16px;line-height:1.45;display:block;overflow-wrap:anywhere}
+.tl{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:14px;padding-bottom:20px;position:relative}
+.tl li:not(:last-child)::before{content:"";position:absolute;left:15px;top:30px;bottom:0;width:2px;background:var(--line)}
+.tl .d{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);background:var(--paper);display:grid;place-items:center}
+.tl li.done .d{background:var(--ink);border-color:var(--ink)}
+.tl b{display:block}.tl span{font-size:14px;color:var(--ink2)}
+.oitems{display:grid;gap:0;margin-top:6px}
+.oitems div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.oitems div span:last-child{white-space:nowrap;font-weight:600}
+
+/* motion */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.reveal:nth-child(2){transition-delay:.07s}.reveal:nth-child(3){transition-delay:.14s}.reveal:nth-child(4){transition-delay:.21s}.reveal:nth-child(5){transition-delay:.28s}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .8s linear infinite}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}.chk path{stroke-dashoffset:0}}
+@media(max-width:600px){body{font-size:16px}.lead,.hero .lead{font-size:17px}.big{font-size:46px}.band{padding:56px 0}.bundle,.benefit,.quote,.panel,.fsec,.step{padding:22px}.cartbar{padding-left:18px;gap:12px;font-size:14px}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap nav">
+    <a class="logo" href="#home" aria-label="DormStarter home">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 215 43" class="brandlogo" role="img" aria-label="DormStarter"><title>DormStarter</title><path fill="#183D32" d="M4.00,16.40L16.40,4.00L16.40,10.40L10.40,16.40ZM31.20,16.40L18.80,4.00L18.80,10.40L24.80,16.40ZM4.96,18.80L16.40,18.80L16.40,38.80L4.00,38.80L4.00,19.76Q4.00,18.80 4.96,18.80ZM18.80,18.80L30.24,18.80Q31.20,18.80 31.20,19.76L31.20,38.80L18.80,38.80Z"/><path fill="#183D32" d="M44.76 14.9V28.9H47.18V14.9ZM49.28 28.9Q51.42 28.9 53.04 28.03Q54.66 27.16 55.57 25.59Q56.48 24.02 56.48 21.9Q56.48 19.78 55.57 18.21Q54.66 16.64 53.04 15.77Q51.42 14.9 49.28 14.9H46.22V17.12H49.22Q50.26 17.12 51.14 17.42Q52.02 17.72 52.67 18.32Q53.32 18.92 53.69 19.82Q54.06 20.72 54.06 21.9Q54.06 23.08 53.69 23.98Q53.32 24.88 52.67 25.47Q52.02 26.06 51.14 26.37Q50.26 26.68 49.22 26.68H46.22V28.9ZM63.28 21.9Q63.28 20.46 63.9 19.33Q64.52 18.2 65.59 17.56Q66.66 16.92 68.04 16.92Q69.46 16.92 70.53 17.56Q71.6 18.2 72.2 19.33Q72.8 20.46 72.8 21.9Q72.8 23.34 72.19 24.46Q71.58 25.58 70.51 26.23Q69.44 26.88 68.04 26.88Q66.66 26.88 65.59 26.23Q64.52 25.58 63.9 24.46Q63.28 23.34 63.28 21.9ZM60.78 21.9Q60.78 23.46 61.32 24.8Q61.86 26.14 62.84 27.12Q63.82 28.1 65.15 28.65Q66.48 29.2 68.04 29.2Q69.64 29.2 70.96 28.65Q72.28 28.1 73.26 27.12Q74.24 26.14 74.78 24.8Q75.32 23.46 75.32 21.9Q75.32 20.32 74.78 19Q74.24 17.68 73.25 16.71Q72.26 15.74 70.94 15.19Q69.62 14.64 68.04 14.64Q66.5 14.64 65.17 15.19Q63.84 15.74 62.85 16.71Q61.86 17.68 61.32 19Q60.78 20.32 60.78 21.9ZM83.34 22.22 87.78 28.9H90.64L85.88 22.22ZM80.44 14.9V28.9H82.8V14.9ZM81.84 16.94H84.66Q85.48 16.94 86.08 17.22Q86.68 17.5 87.02 18.02Q87.36 18.54 87.36 19.3Q87.36 20.04 87.02 20.57Q86.68 21.1 86.08 21.37Q85.48 21.64 84.66 21.64H81.84V23.6H84.76Q86.3 23.6 87.42 23.06Q88.54 22.52 89.17 21.54Q89.8 20.56 89.8 19.24Q89.8 17.92 89.17 16.95Q88.54 15.98 87.42 15.44Q86.3 14.9 84.76 14.9H81.84ZM97.74 20.38 102 27.6 106.28 20.38 107.24 28.9H109.68L107.76 14.2L102 23.7L96.26 14.2L94.34 28.9H96.78ZM115.72 24.38 113.96 25.62Q114.42 26.58 115.21 27.4Q116 28.22 117.05 28.71Q118.1 29.2 119.32 29.2Q120.22 29.2 121.05 28.91Q121.88 28.62 122.54 28.09Q123.2 27.56 123.59 26.78Q123.98 26 123.98 25.02Q123.98 24.1 123.66 23.41Q123.34 22.72 122.83 22.22Q122.32 21.72 121.69 21.38Q121.06 21.04 120.42 20.82Q119.3 20.42 118.6 20.04Q117.9 19.66 117.57 19.23Q117.24 18.8 117.24 18.26Q117.24 17.66 117.7 17.21Q118.16 16.76 119.14 16.76Q119.84 16.76 120.37 17.03Q120.9 17.3 121.3 17.75Q121.7 18.2 121.98 18.72L123.88 17.64Q123.54 16.9 122.9 16.22Q122.26 15.54 121.34 15.09Q120.42 14.64 119.18 14.64Q117.92 14.64 116.93 15.12Q115.94 15.6 115.36 16.45Q114.78 17.3 114.78 18.42Q114.78 19.4 115.16 20.09Q115.54 20.78 116.12 21.25Q116.7 21.72 117.34 22.03Q117.98 22.34 118.5 22.52Q119.38 22.84 120.06 23.17Q120.74 23.5 121.11 23.97Q121.48 24.44 121.48 25.2Q121.48 26.04 120.88 26.56Q120.28 27.08 119.32 27.08Q118.54 27.08 117.89 26.74Q117.24 26.4 116.71 25.8Q116.18 25.2 115.72 24.38ZM127.78 17.08H131.48V28.9H133.84V17.08H137.54V14.9H127.78ZM143.74 25.3H151.14L150.7 23.3H144.2ZM147.4 18.86 149.64 24.06 149.68 24.64 151.58 28.9H154.26L147.4 14.12L140.56 28.9H143.22L145.16 24.52L145.2 24ZM161.56 22.22 166 28.9H168.86L164.1 22.22ZM158.66 14.9V28.9H161.02V14.9ZM160.06 16.94H162.88Q163.7 16.94 164.3 17.22Q164.9 17.5 165.24 18.02Q165.58 18.54 165.58 19.3Q165.58 20.04 165.24 20.57Q164.9 21.1 164.3 21.37Q163.7 21.64 162.88 21.64H160.06V23.6H162.98Q164.52 23.6 165.64 23.06Q166.76 22.52 167.39 21.54Q168.02 20.56 168.02 19.24Q168.02 17.92 167.39 16.95Q166.76 15.98 165.64 15.44Q164.52 14.9 162.98 14.9H160.06ZM171.96 17.08H175.66V28.9H178.02V17.08H181.72V14.9H171.96ZM187.7 28.9H194.76V26.82H187.7ZM187.7 16.98H194.76V14.9H187.7ZM187.7 22.42H194.36V20.38H187.7ZM186.24 14.9V28.9H188.56V14.9ZM203.36 22.22 207.8 28.9H210.66L205.9 22.22ZM200.46 14.9V28.9H202.82V14.9ZM201.86 16.94H204.68Q205.5 16.94 206.1 17.22Q206.7 17.5 207.04 18.02Q207.38 18.54 207.38 19.3Q207.38 20.04 207.04 20.57Q206.7 21.1 206.1 21.37Q205.5 21.64 204.68 21.64H201.86V23.6H204.78Q206.32 23.6 207.44 23.06Q208.56 22.52 209.19 21.54Q209.82 20.56 209.82 19.24Q209.82 17.92 209.19 16.95Q208.56 15.98 207.44 15.44Q206.32 14.9 204.78 14.9H201.86Z"/></svg>
+    </a>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#shop" data-nav="shop">Shop Kits</a>
+      <a href="#how-it-works" data-nav="how-it-works">How It Works</a>
+      <a href="#about" data-nav="about">About Us</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+    <button class="iconbtn cartbtn" data-open-cart aria-label="Open cart">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F3A2E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>
+      <span class="badge" id="cartCount" hidden>0</span>
+    </button>
+    <button class="iconbtn menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="links">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F3A2E" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<!-- ============ HOME ============ -->
+<section class="view" data-view="home">
+  <div class="hero">
+    <div class="wrap hgrid">
+      <div>
+        <span class="pill"><i></i>Delivering to student homes across Leipzig</span>
+        <h1>Your new home starts before you arrive.</h1>
+        <p class="lead">Everything you need for your first days in Leipzig, delivered straight to your student accommodation.</p>
+        <div class="ctas">
+          <a class="btn primary" href="#shop">Explore Starter Kits <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn ghost" href="#how-it-works">How It Works</a>
+        </div>
+        <ul class="trust">
+          <li><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#E1E9DC"/><path d="M5 8.2l2 2 4-4.4" stroke="#1F3A2E" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Free delivery in Leipzig</li>
+          <li><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#E1E9DC"/><path d="M5 8.2l2 2 4-4.4" stroke="#1F3A2E" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>You pick the delivery date</li>
+          <li><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#E1E9DC"/><path d="M5 8.2l2 2 4-4.4" stroke="#1F3A2E" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Kits from €9</li>
+        </ul>
+      </div>
+      <div class="hart">
+        <svg viewBox="0 0 640 520" role="img" aria-label="Illustration of a cozy, furnished student room with a DormStarter delivery box on the floor">
+          <defs>
+            <linearGradient id="hw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2ECE1"/><stop offset="1" stop-color="#E7DDCB"/></linearGradient>
+            <linearGradient id="hf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9C4A3"/><stop offset="1" stop-color="#C8AE88"/></linearGradient>
+            <linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D3E0D6"/><stop offset="1" stop-color="#F4F0E5"/></linearGradient>
+            <radialGradient id="hg"><stop offset="0" stop-color="#FFE6AE" stop-opacity=".9"/><stop offset="1" stop-color="#FFE6AE" stop-opacity="0"/></radialGradient>
+            <clipPath id="hc"><rect x="392" y="62" width="176" height="166"/></clipPath>
+          </defs>
+          <rect width="640" height="372" fill="url(#hw)"/>
+          <rect y="372" width="640" height="148" fill="url(#hf)"/>
+          <path d="M0 412H640M0 456H640M0 500H640" stroke="#B99E77" stroke-width="1.5" opacity=".45"/>
+          <path d="M120 372v40M300 412v44M460 372v40M200 456v44M540 456v44" stroke="#B99E77" stroke-width="1.5" opacity=".35"/>
+          <rect y="364" width="640" height="10" fill="#EAE1D2"/>
+          <path d="M392 374H568L626 520H350Z" fill="#fff" opacity=".2"/>
+          <!-- window -->
+          <rect x="380" y="50" width="200" height="190" rx="6" fill="#FBF8F2"/>
+          <rect x="392" y="62" width="176" height="166" fill="url(#hs)"/>
+          <g clip-path="url(#hc)">
+            <circle cx="530" cy="100" r="16" fill="#FFF6DE"/>
+            <polygon fill="#BFD0C2" points="392,228 392,182 414,182 414,166 426,154 438,166 438,182 456,182 456,150 462,150 469,110 476,150 482,150 482,182 496,182 496,162 512,146 528,162 528,182 548,182 548,142 568,142 568,228"/>
+            <polygon fill="#AFC3B3" points="392,228 392,204 430,204 430,196 470,196 470,206 520,206 520,198 568,198 568,228"/>
+          </g>
+          <rect x="478" y="62" width="4" height="166" fill="#FBF8F2"/><rect x="392" y="143" width="176" height="4" fill="#FBF8F2"/>
+          <rect x="372" y="238" width="216" height="10" rx="3" fill="#F6F1E7"/>
+          <rect x="350" y="36" width="260" height="5" rx="2.5" fill="#B8966B"/>
+          <path d="M356 40h40v236q-20 6-40 0z" fill="#A9BFA0"/><path d="M368 44v228M383 44v230" stroke="#94AD8E" stroke-width="2"/>
+          <path d="M564 40h40v236q-20 6-40 0z" fill="#A9BFA0"/><path d="M577 44v230M591 44v228" stroke="#94AD8E" stroke-width="2"/>
+          <!-- shelf -->
+          <rect x="70" y="112" width="190" height="8" rx="2" fill="#C7A982"/>
+          <rect x="84" y="74" width="14" height="38" rx="2" fill="#1F3A2E"/><rect x="100" y="81" width="12" height="31" rx="2" fill="#8FA98A"/><rect x="114" y="70" width="16" height="42" rx="2" fill="#E2C79E"/>
+          <rect x="140" y="78" width="12" height="34" rx="2" fill="#F7F4EE" transform="rotate(14 146 112)"/>
+          <rect x="208" y="92" width="28" height="20" rx="4" fill="#F7F4EE"/>
+          <ellipse cx="214" cy="80" rx="6" ry="13" fill="#8FA98A" transform="rotate(-28 214 80)"/><ellipse cx="231" cy="80" rx="6" ry="13" fill="#6F8F6A" transform="rotate(28 231 80)"/><ellipse cx="222" cy="75" rx="6" ry="14" fill="#8FA98A"/>
+          <!-- poster -->
+          <rect x="128" y="160" width="134" height="96" rx="4" fill="#FBF8F2" stroke="#E0D5C3" stroke-width="2"/>
+          <rect x="138" y="170" width="114" height="76" fill="#DCE5D6"/>
+          <circle cx="222" cy="194" r="13" fill="#EBCB8B"/>
+          <path d="M138 246l36-40 24 22 22-18 32 36z" fill="#8FA98A"/>
+          <!-- lamp glow -->
+          <ellipse cx="470" cy="290" rx="90" ry="60" fill="url(#hg)"/>
+          <!-- desk -->
+          <rect x="422" y="312" width="8" height="110" fill="#B8966B"/><rect x="590" y="312" width="8" height="110" fill="#B8966B"/>
+          <rect x="410" y="300" width="200" height="12" rx="3" fill="#C7A982"/>
+          <rect x="486" y="248" width="74" height="48" rx="4" fill="#1F3A2E"/><rect x="490" y="252" width="66" height="40" rx="2" fill="#3D5C4D"/>
+          <path d="M498 266h30M498 274h44M498 282h22" stroke="#8FA98A" stroke-width="3" stroke-linecap="round"/>
+          <rect x="476" y="294" width="94" height="6" rx="3" fill="#DAD3C6"/>
+          <path d="M594 284h6a5 5 0 0 1 0 10h-6" fill="none" stroke="#FBF8F2" stroke-width="3"/>
+          <rect x="578" y="280" width="18" height="20" rx="4" fill="#FBF8F2"/>
+          <path d="M584 274q-3-6 0-11M591 274q-3-6 0-11" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/>
+          <ellipse cx="430" cy="298" rx="14" ry="4" fill="#1F3A2E"/>
+          <path d="M430 297l8-36 22-14" stroke="#1F3A2E" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M452 236l28 12-10 14-26-12z" fill="#1F3A2E"/>
+          <!-- rug -->
+          <ellipse cx="290" cy="472" rx="210" ry="34" fill="#EDE5D7"/>
+          <ellipse cx="290" cy="472" rx="180" ry="24" fill="none" stroke="#D9CCB6" stroke-width="2"/>
+          <!-- bed -->
+          <rect x="34" y="250" width="26" height="160" rx="10" fill="#B8966B"/>
+          <rect x="52" y="404" width="10" height="20" rx="2" fill="#A3825A"/><rect x="358" y="404" width="10" height="20" rx="2" fill="#A3825A"/>
+          <rect x="40" y="372" width="340" height="36" rx="8" fill="#C7A982"/>
+          <rect x="56" y="334" width="326" height="44" rx="14" fill="#FBF8F2"/>
+          <rect x="64" y="296" width="92" height="46" rx="20" fill="#fff" stroke="#E7E0D3" stroke-width="2"/>
+          <rect x="94" y="290" width="84" height="44" rx="20" fill="#F2EDE3" stroke="#E7E0D3" stroke-width="2"/>
+          <path d="M150 322C200 314 330 314 384 326c8 2 10 10 10 18v48c0 8-6 12-14 12H150c-8 0-12-6-10-14z" fill="#8FA98A"/>
+          <path d="M162 338c60-7 160-7 222 2" stroke="#A9BFA0" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M200 362c50-4 120-4 170 0" stroke="#7C9877" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M318 320c14-1 32 0 44 2l4 82h-44z" fill="#E2C79E"/>
+          <path d="M330 330v70M344 330v70M356 330v70" stroke="#D2B482" stroke-width="2"/>
+          <!-- box -->
+          <ellipse cx="472" cy="492" rx="84" ry="8" fill="#1F3A2E" opacity=".14"/>
+          <polygon points="404,406 372,384 470,384 486,406" fill="#E3CBA4"/>
+          <polygon points="540,406 572,384 474,384 458,406" fill="#DEC49A"/>
+          <circle cx="438" cy="398" r="20" fill="#8FA98A"/><circle cx="438" cy="398" r="11" fill="none" stroke="#7A9675" stroke-width="3"/>
+          <rect x="460" y="376" width="56" height="34" rx="14" fill="#FBF8F2" stroke="#E7E0D3" stroke-width="2"/>
+          <rect x="516" y="366" width="15" height="42" rx="5" fill="#1F3A2E"/><rect x="519" y="358" width="9" height="10" rx="2" fill="#C7A982"/>
+          <rect x="404" y="404" width="136" height="86" rx="6" fill="#D8BC92"/>
+          <rect x="404" y="404" width="136" height="12" fill="#C9A97A"/>
+          <rect x="432" y="430" width="80" height="38" rx="6" fill="#FBF8F2"/>
+          <text x="472" y="448" text-anchor="middle" font-family="Manrope,Inter,sans-serif" font-weight="800" font-size="11.5" fill="#1F3A2E">DormStarter</text>
+          <text x="472" y="460" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#4F6258">Room 214 · Leipzig</text>
+          <!-- plant -->
+          <ellipse cx="598" cy="490" rx="34" ry="5" fill="#1F3A2E" opacity=".12"/>
+          <ellipse cx="598" cy="390" rx="10" ry="36" fill="#6F8F6A"/>
+          <ellipse cx="578" cy="400" rx="9" ry="31" fill="#8FA98A" transform="rotate(-28 578 400)"/>
+          <ellipse cx="618" cy="400" rx="9" ry="31" fill="#8FA98A" transform="rotate(28 618 400)"/>
+          <ellipse cx="566" cy="418" rx="8" ry="24" fill="#6F8F6A" transform="rotate(-56 566 418)"/>
+          <ellipse cx="630" cy="418" rx="8" ry="24" fill="#6F8F6A" transform="rotate(56 630 418)"/>
+          <rect x="572" y="430" width="52" height="60" rx="8" fill="#FBF8F2" stroke="#E3DDD1" stroke-width="2"/>
+        </svg>
+        <div class="float f1"><span class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F3A2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>Delivered to Room 214</b><span>Ready before you land</span></div></div>
+        <div class="float f2"><span class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F3A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><b>Comfort Bundle</b><span>€158 · all four kits</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="band tight" aria-labelledby="ben-h">
+    <div class="wrap">
+      <h2 id="ben-h" class="reveal" style="max-width:20ch;margin-bottom:40px">Moving in, minus the stress.</h2>
+      <div class="grid3">
+        <article class="benefit reveal"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F3A2E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div><h3>Save time</h3><p>Skip the first-week shopping marathon. Your room is ready the moment you unlock the door.</p></article>
+        <article class="benefit reveal"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F3A2E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="13" rx="2.5"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M9 20v1M15 20v1M5 12h14"/></svg></div><h3>Arrive stress-free</h3><p>Travel with just your suitcase. Bedding, kitchenware and toiletries are already waiting for you.</p></article>
+        <article class="benefit reveal"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F3A2E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></svg></div><h3>Choose your budget</h3><p>Every kit comes in Essential, Comfort or Premium. Mix tiers to match what matters most to you.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band beige" aria-labelledby="feat-h">
+    <div class="wrap">
+      <div class="sh reveal">
+        <div><span class="kick">Starter kits</span><h2 id="feat-h">Pick what you need. Skip what you don't.</h2></div>
+        <a class="btn ghost sm" href="#shop">View all 4 kits</a>
+      </div>
+      <div class="kitgrid" id="featured"></div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="sh reveal"><div><span class="kick">How it works</span><h2 id="how-h">Four steps to a ready room.</h2></div><a class="btn ghost sm" href="#how-it-works">Learn more</a></div>
+      <div class="steps">
+        <article class="step reveal"><div class="n">1</div><h3>Choose your kit</h3><p>Browse four kits for sleep, kitchen, bathroom and cleaning.</p></article>
+        <article class="step reveal"><div class="n">2</div><h3>Customize</h3><p>Pick Essential, Comfort or Premium for each kit, or take a complete bundle.</p></article>
+        <article class="step reveal"><div class="n">3</div><h3>We prepare your order</h3><p>Our Leipzig team packs everything and books your chosen delivery date.</p></article>
+        <article class="step reveal"><div class="n">4</div><h3>Arrive and settle in</h3><p>Unlock your door, unpack one box and make your bed. Welcome home.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band forest" aria-labelledby="promo-h">
+    <div class="wrap promo">
+      <div class="reveal">
+        <span class="kick">Complete Arrival Bundles</span>
+        <h2 id="promo-h">All four kits, one box, one click.</h2>
+        <p class="lead">Take every kit at the same tier in a single order, delivered together in one box.</p>
+        <div class="ptiers"><span>Essential <b>€75</b></span><span>Comfort <b>€158</b></span><span>Premium <b>€296</b></span></div>
+        <div class="ctas"><a class="btn light" href="#bundles">See the bundles <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+      <div class="art reveal" data-art="box" style="background:#E9E0D0"></div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="why-h">
+    <div class="wrap why">
+      <div class="reveal" style="position:sticky;top:110px">
+        <span class="kick">Why DormStarter exists</span>
+        <h2 id="why-h">Moving to Germany shouldn't start with a shopping list.</h2>
+        <p class="lead">Starting university in a new country is exciting and exhausting. The last thing you need after a long flight is a bare mattress and an empty kitchen. We built DormStarter so your first evening in Leipzig feels like home, not like a to-do list.</p>
+        <div class="ctas"><a class="btn ghost" href="#about">Read our story</a></div>
+      </div>
+      <div class="pains">
+        <div class="pain reveal"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5E7D59" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div><h4>You land on a Sunday</h4><p class="muted" style="font-size:15px;margin-top:6px">Almost every shop in Germany is closed on Sundays, and you still need a pillow tonight.</p></div></div>
+        <div class="pain reveal"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5E7D59" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="13" rx="2.5"/><path d="M9 7V5h6v2"/></svg><div><h4>Your suitcase is already full</h4><p class="muted" style="font-size:15px;margin-top:6px">A luggage allowance doesn't leave room for a duvet, a cooking pot and a set of towels.</p></div></div>
+        <div class="pain reveal"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5E7D59" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 12h14M8 21l1.5-3M16 21l-1.5-3"/></svg><div><h4>No car, no big store run</h4><p class="muted" style="font-size:15px;margin-top:6px">Carrying bags across the city by tram can eat a whole day of your orientation week.</p></div></div>
+        <div class="pain reveal"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5E7D59" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.8 9a3 3 0 0 0-2.8-1.5c-1.7 0-3 1-3 2.2 0 3 6 1.6 6 4.6 0 1.2-1.3 2.2-3 2.2A3 3 0 0 1 9 15M12 6v1.5M12 16.5V18"/></svg><div><h4>Item by item adds up</h4><p class="muted" style="font-size:15px;margin-top:6px">Buying everything separately costs more time and money than most students expect.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band grey" aria-labelledby="t-h">
+    <div class="wrap">
+      <div class="sh reveal"><div><span class="kick">Student stories</span><h2 id="t-h">First nights, sorted.</h2></div></div>
+      <div class="grid3">
+        <figure class="quote reveal" style="margin:0"><div class="stars" aria-label="5 out of 5">★★★★★</div><blockquote>“I flew in from Lisbon with one suitcase. My bed was made within ten minutes of getting my keys. Honestly the best decision of my move.”</blockquote><figcaption class="who"><span class="av" style="background:#E1E9DC">A</span><div><b>Ana R.</b><span>MSc student · from Portugal</span></div></figcaption></figure>
+        <figure class="quote reveal" style="margin:0"><div class="stars" aria-label="5 out of 5">★★★★★</div><blockquote>“I arrived late on a Sunday and everything was closed. Having my bed, towels and a pot already waiting in my room saved my first night.”</blockquote><figcaption class="who"><span class="av" style="background:#EDE5D7">K</span><div><b>Kwame O.</b><span>Exchange student · from Ghana</span></div></figcaption></figure>
+        <figure class="quote reveal" style="margin:0"><div class="stars" aria-label="5 out of 5">★★★★★</div><blockquote>“I mixed Comfort bedding with the Essential kitchen kit to stay on budget. Being able to choose each kit separately was perfect.”</blockquote><figcaption class="who"><span class="av" style="background:#DCE5D6">L</span><div><b>Lena M.</b><span>First-year student · from Freiburg</span></div></figcaption></figure>
+      </div>
+      <p class="demo-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Testimonials are fictional demonstration content for this prototype.</p>
+    </div>
+  </section>
+
+  <section class="band tight">
+    <div class="wrap">
+      <div class="cta sagebg reveal">
+        <div><h2>Arriving this semester?</h2><p class="lead">Order today and have your room ready the day you land in Leipzig.</p></div>
+        <a class="btn primary" href="#shop">Start your order <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ============ SHOP ============ -->
+<section class="view" data-view="shop">
+  <div class="phead">
+    <div class="wrap">
+      <div class="crumbs"><a href="#home">Home</a> / Shop Kits</div>
+      <h1>Starter kits</h1>
+      <p class="lead">Four kits, three tiers each. Choose a tier for every kit, mix and match, or take a complete bundle with all four kits at the same tier.</p>
+      <nav class="chips" aria-label="Jump to">
+        <a href="#kit-sleep">Sleep</a><a href="#kit-kitchen">Kitchen</a><a href="#kit-bathroom">Bathroom</a><a href="#kit-cleaning">Cleaning &amp; Laundry</a><a href="#bundles">Complete bundles</a><a href="#extras">Extras</a>
+      </nav>
+    </div>
+  </div>
+  <section class="band tight"><div class="wrap"><div class="kitgrid" id="kitGrid"></div></div></section>
+
+  <section class="band grey" id="bundles" aria-labelledby="b-h">
+    <div class="wrap">
+      <div class="bintro">
+        <div class="reveal"><span class="kick">Complete Arrival Bundles</span><h2 id="b-h">Everything for day one, in one box.</h2><p class="lead">Each bundle includes all four kits at the same tier: Sleep, Kitchen, Bathroom and Cleaning &amp; Laundry, packed together in one box.</p></div>
+        <div class="art reveal" data-art="box" style="background:#EDE5D7"></div>
+      </div>
+      <div class="bgrid" id="bundleGrid"></div>
+    </div>
+  </section>
+
+  <section class="band" id="extras" aria-labelledby="x-h">
+    <div class="wrap">
+      <div class="sh reveal"><div><span class="kick">Optional extras</span><h2 id="x-h">Little things that make a big difference.</h2><p class="lead">Add any of these to a kit or a bundle. They're packed in the same box.</p></div></div>
+      <div class="xgrid" id="extraGrid"></div>
+    </div>
+  </section>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="view" data-view="how-it-works">
+  <div class="phead"><div class="wrap"><div class="crumbs"><a href="#home">Home</a> / How It Works</div><h1>From your sofa at home to a ready room in Leipzig.</h1><p class="lead">Order from anywhere in the world before you travel. We take care of the shopping, packing and delivery, so you arrive to a room that's ready to live in.</p></div></div>
+  <section class="band tight">
+    <div class="wrap">
+      <div class="steps bigsteps">
+        <article class="step reveal"><div class="n">1</div><h3>Choose your starter kit</h3><p>Browse Sleep, Kitchen, Bathroom and Cleaning &amp; Laundry kits, or a complete arrival bundle.</p></article>
+        <article class="step reveal"><div class="n">2</div><h3>Customize it</h3><p>Pick Essential, Comfort or Premium for each kit to suit your needs and budget, then add optional extras.</p></article>
+        <article class="step reveal"><div class="n">3</div><h3>Order before you arrive</h3><p>Tell us your accommodation address and pick a delivery date. Ideally order about two weeks ahead.</p></article>
+        <article class="step reveal"><div class="n">4</div><h3>Receive your essentials</h3><p>Everything arrives at your student accommodation in one box, ready to unpack on your first day.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="band beige">
+    <div class="wrap">
+      <div class="sh reveal"><div><span class="kick">Made for international students</span><h2>Pack your clothes. We'll handle the rest.</h2><p class="lead">When you fly in with limited luggage, every kilo counts. Leave the bulky household items to us and use your suitcase for what really matters.</p></div></div>
+      <div class="two">
+        <div class="panel reveal"><h3>In your suitcase</h3>
+          <ul class="ticks"><li>${tick}Clothes and shoes for the season</li><li>${tick}Laptop, chargers and documents</li><li>${tick}Personal items and things from home</li><li>${tick}Room to bring back souvenirs</li></ul></div>
+        <div class="panel dark reveal"><h3>In your DormStarter box</h3>
+          <ul class="ticks"><li>${tickL}Duvet, pillow and fresh bedding</li><li>${tickL}Plates, cutlery, a pot and a pan</li><li>${tickL}Towels, toiletries and bathroom basics</li><li>${tickL}Cleaning supplies and detergent</li></ul></div>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div class="sh reveal"><div><span class="kick">Questions</span><h2>Good to know</h2></div></div>
+      <div class="faq">
+        <details class="reveal"><summary>When should I place my order?</summary><p>Ideally about two weeks before you arrive. You can choose any delivery date from three days after ordering.</p></details>
+        <details class="reveal"><summary>Where do you deliver?</summary><p>To student residences and shared flats anywhere in Leipzig (postcodes starting with 04). Delivery within Leipzig is free.</p></details>
+        <details class="reveal"><summary>What if I haven't arrived yet on delivery day?</summary><p>Choose a time window that matches your arrival, or add a note at checkout. We can coordinate with your residence's reception or caretaker where possible.</p></details>
+        <details class="reveal"><summary>Can I mix different tiers?</summary><p>Yes. Choose a different tier for each kit, or take a complete bundle with all four kits at the same tier.</p></details>
+        <details class="reveal"><summary>Can I change my order later?</summary><p>Yes, up to 48 hours before your delivery date. Just get in touch and we'll update your box.</p></details>
+      </div>
+      <div class="ctas"><a class="btn primary" href="#shop">Choose your kits</a></div>
+    </div>
+  </section>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="view" data-view="about">
+  <div class="phead"><div class="wrap"><div class="crumbs"><a href="#home">Home</a> / About Us</div><h1>A softer landing for every new student.</h1></div></div>
+  <section class="band tight">
+    <div class="wrap story">
+      <div class="reveal">
+        <span class="kick">Our story</span>
+        <p>Moving to a new country and starting university at the same time can be overwhelming. There are visas, enrolment, a new language and a new city to figure out, and then you open the door to your room and find a bare mattress and an empty kitchen.</p>
+        <p>Most students arrive without basic household essentials. They spend their first days, and more money than planned, buying bedding, pots, towels and cleaning products one shop at a time, often carrying everything home on public transport.</p>
+        <p>DormStarter makes that transition easier. We offer affordable, customizable and convenient starter packages, delivered to your student accommodation before or on the day you arrive. You choose exactly what you need, at the budget that works for you.</p>
+      </div>
+      <div class="kimg reveal" data-art="sleep" style="background:#EDE5D7;border-radius:28px"></div>
+    </div>
+  </section>
+  <section class="band grey">
+    <div class="wrap">
+      <div class="sh reveal"><div><span class="kick">What we stand for</span><h2>Affordable. Customizable. Convenient.</h2></div></div>
+      <div class="grid3">
+        <article class="val reveal"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F3A2E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></svg></div><h3>Affordable</h3><p>Kits start at €9 and a complete Essential bundle is €75, so a full start doesn't have to cost a fortune.</p></article>
+        <article class="val reveal"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F3A2E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></div><h3>Customizable</h3><p>Three tiers for every kit, plus extras. Only pay for what you'll actually use.</p></article>
+        <article class="val reveal"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F3A2E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg></div><h3>Convenient</h3><p>Order from anywhere, choose your date, and receive one box at your door in Leipzig.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="band tight">
+    <div class="wrap">
+      <div class="cta beige reveal"><div><h2>Rooted in Leipzig.</h2><p class="lead">We pack every order in Leipzig and deliver across the city, from central student residences to shared flats in every district.</p></div><a class="btn primary" href="#contact">Get in touch</a></div>
+    </div>
+  </section>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="view" data-view="contact">
+  <div class="phead"><div class="wrap"><div class="crumbs"><a href="#home">Home</a> / Contact</div><h1>We're here to help.</h1><p class="lead">Questions about kits, delivery dates or your accommodation? Send us a message.</p></div></div>
+  <section class="band tight">
+    <div class="wrap cgrid">
+      <form class="fsec form" id="contactForm" novalidate>
+        <div class="fg">
+          <label class="f">Name<input name="cname" autocomplete="name"><span class="em">Please enter your name.</span></label>
+          <label class="f">Email<input name="cemail" type="email" autocomplete="email"><span class="em">Please enter a valid email address.</span></label>
+        </div>
+        <label class="f">Topic<select name="ctopic"><option>Question about kits</option><option>Delivery and dates</option><option>Partnerships and universities</option><option>Something else</option></select></label>
+        <label class="f">Message<textarea name="cmsg" placeholder="How can we help?"></textarea><span class="em">Please write a short message.</span></label>
+        <button class="btn primary" type="submit" style="justify-self:start">Send message</button>
+        <div class="okmsg" id="contactOk" role="status"></div>
+      </form>
+      <aside class="panel sticky">
+        <h3>Contact details</h3>
+        <ul class="ticks">
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5E7D59" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg><div><b>Email</b><br>hello@dormstarter.de</div></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5E7D59" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>Based in</b><br>Leipzig, Germany</div></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5E7D59" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><div><b>Support hours</b><br>Mon–Fri, 9:00–18:00 (CET)</div></li>
+        </ul>
+        <p class="muted" style="margin-top:20px">Contact details are placeholders for this prototype.</p>
+      </aside>
+    </div>
+  </section>
+</section>
+
+<!-- ============ CART ============ -->
+<section class="view" data-view="cart">
+  <div class="phead"><div class="wrap"><div class="crumbs"><a href="#home">Home</a> / <a href="#shop">Shop</a> / Cart</div><h1>Your cart</h1></div></div>
+  <section class="band tight">
+    <div class="wrap cgrid">
+      <div>
+        <div class="panel" id="cartLines"></div>
+        <div style="margin-top:44px" id="cartExtrasWrap"><h3 style="margin-bottom:18px">Add an extra</h3><div class="xgrid" id="cartExtras"></div></div>
+      </div>
+      <aside class="panel sticky" id="cartSide"></aside>
+    </div>
+  </section>
+</section>
+
+<!-- ============ CHECKOUT ============ -->
+<section class="view" data-view="checkout">
+  <div class="phead"><div class="wrap"><div class="crumbs"><a href="#home">Home</a> / <a href="#cart">Cart</a> / Checkout</div><h1>Checkout</h1><p class="lead">Tell us where to deliver and when you'd like your box to arrive.</p></div></div>
+  <section class="band tight">
+    <div class="wrap" id="coEmpty" hidden></div>
+    <div class="wrap cgrid" id="coWrap">
+      <form class="form" id="coForm" novalidate>
+        <div class="fsec">
+          <h3><i>1</i>Your details</h3>
+          <div class="fg">
+            <label class="f">Full name<input name="name" autocomplete="name" placeholder="e.g. Maria Santos"><span class="em"></span></label>
+            <label class="f">Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com"><span class="em"></span></label>
+          </div>
+        </div>
+        <div class="fsec">
+          <h3><i>2</i>Student accommodation in Leipzig</h3>
+          <label class="f">Residence or building name <small>(optional)</small><input name="residence" placeholder="e.g. Student residence, shared flat"></label>
+          <div class="fg">
+            <label class="f">Street and house number<input name="street" autocomplete="address-line1" placeholder="e.g. Musterstraße 12"><span class="em"></span></label>
+            <label class="f">Room or apartment <small>(optional)</small><input name="room" placeholder="e.g. Room 214"></label>
+          </div>
+          <div class="fg">
+            <label class="f">Postcode<input name="zip" inputmode="numeric" autocomplete="postal-code" placeholder="04103" maxlength="5"><span class="em"></span></label>
+            <label class="f">City<input name="city" value="Leipzig" readonly></label>
+          </div>
+        </div>
+        <div class="fsec">
+          <h3><i>3</i>Delivery</h3>
+          <label class="f">Preferred delivery date<input name="date" type="date" id="coDate"><span class="em"></span></label>
+          <div class="f" role="radiogroup" aria-label="Delivery time window">Time window
+            <div class="slots">
+              <label class="slot"><input type="radio" name="slot" value="Morning, 8:00–12:00" checked><span>Morning<small>8:00–12:00</small></span></label>
+              <label class="slot"><input type="radio" name="slot" value="Afternoon, 12:00–17:00"><span>Afternoon<small>12:00–17:00</small></span></label>
+              <label class="slot"><input type="radio" name="slot" value="Evening, 17:00–20:00"><span>Evening<small>17:00–20:00</small></span></label>
+            </div>
+          </div>
+          <label class="f">Special requests <small>(optional)</small><textarea name="notes" placeholder="e.g. I arrive at 18:00, please leave the box with reception."></textarea></label>
+        </div>
+        <div class="notice"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F3A2E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span><b>Demo checkout.</b> This prototype does not take payment or collect payment details, and no real order is placed.</span></div>
+        <button class="btn primary" type="submit" id="placeBtn" style="justify-self:start;min-width:240px">Place Demo Order</button>
+      </form>
+      <aside class="panel sticky" id="coSide"></aside>
+    </div>
+  </section>
+</section>
+
+<!-- ============ CONFIRMATION ============ -->
+<section class="view" data-view="order-confirmed">
+  <section class="band"><div class="wrap confirm" id="confirmBody"></div></section>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="logo" href="#home" aria-label="DormStarter home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 215 43" class="brandlogo" role="img" aria-label="DormStarter"><title>DormStarter</title><path fill="#E8E3D8" d="M4.00,16.40L16.40,4.00L16.40,10.40L10.40,16.40ZM31.20,16.40L18.80,4.00L18.80,10.40L24.80,16.40ZM4.96,18.80L16.40,18.80L16.40,38.80L4.00,38.80L4.00,19.76Q4.00,18.80 4.96,18.80ZM18.80,18.80L30.24,18.80Q31.20,18.80 31.20,19.76L31.20,38.80L18.80,38.80Z"/><path fill="#E8E3D8" d="M44.76 14.9V28.9H47.18V14.9ZM49.28 28.9Q51.42 28.9 53.04 28.03Q54.66 27.16 55.57 25.59Q56.48 24.02 56.48 21.9Q56.48 19.78 55.57 18.21Q54.66 16.64 53.04 15.77Q51.42 14.9 49.28 14.9H46.22V17.12H49.22Q50.26 17.12 51.14 17.42Q52.02 17.72 52.67 18.32Q53.32 18.92 53.69 19.82Q54.06 20.72 54.06 21.9Q54.06 23.08 53.69 23.98Q53.32 24.88 52.67 25.47Q52.02 26.06 51.14 26.37Q50.26 26.68 49.22 26.68H46.22V28.9ZM63.28 21.9Q63.28 20.46 63.9 19.33Q64.52 18.2 65.59 17.56Q66.66 16.92 68.04 16.92Q69.46 16.92 70.53 17.56Q71.6 18.2 72.2 19.33Q72.8 20.46 72.8 21.9Q72.8 23.34 72.19 24.46Q71.58 25.58 70.51 26.23Q69.44 26.88 68.04 26.88Q66.66 26.88 65.59 26.23Q64.52 25.58 63.9 24.46Q63.28 23.34 63.28 21.9ZM60.78 21.9Q60.78 23.46 61.32 24.8Q61.86 26.14 62.84 27.12Q63.82 28.1 65.15 28.65Q66.48 29.2 68.04 29.2Q69.64 29.2 70.96 28.65Q72.28 28.1 73.26 27.12Q74.24 26.14 74.78 24.8Q75.32 23.46 75.32 21.9Q75.32 20.32 74.78 19Q74.24 17.68 73.25 16.71Q72.26 15.74 70.94 15.19Q69.62 14.64 68.04 14.64Q66.5 14.64 65.17 15.19Q63.84 15.74 62.85 16.71Q61.86 17.68 61.32 19Q60.78 20.32 60.78 21.9ZM83.34 22.22 87.78 28.9H90.64L85.88 22.22ZM80.44 14.9V28.9H82.8V14.9ZM81.84 16.94H84.66Q85.48 16.94 86.08 17.22Q86.68 17.5 87.02 18.02Q87.36 18.54 87.36 19.3Q87.36 20.04 87.02 20.57Q86.68 21.1 86.08 21.37Q85.48 21.64 84.66 21.64H81.84V23.6H84.76Q86.3 23.6 87.42 23.06Q88.54 22.52 89.17 21.54Q89.8 20.56 89.8 19.24Q89.8 17.92 89.17 16.95Q88.54 15.98 87.42 15.44Q86.3 14.9 84.76 14.9H81.84ZM97.74 20.38 102 27.6 106.28 20.38 107.24 28.9H109.68L107.76 14.2L102 23.7L96.26 14.2L94.34 28.9H96.78ZM115.72 24.38 113.96 25.62Q114.42 26.58 115.21 27.4Q116 28.22 117.05 28.71Q118.1 29.2 119.32 29.2Q120.22 29.2 121.05 28.91Q121.88 28.62 122.54 28.09Q123.2 27.56 123.59 26.78Q123.98 26 123.98 25.02Q123.98 24.1 123.66 23.41Q123.34 22.72 122.83 22.22Q122.32 21.72 121.69 21.38Q121.06 21.04 120.42 20.82Q119.3 20.42 118.6 20.04Q117.9 19.66 117.57 19.23Q117.24 18.8 117.24 18.26Q117.24 17.66 117.7 17.21Q118.16 16.76 119.14 16.76Q119.84 16.76 120.37 17.03Q120.9 17.3 121.3 17.75Q121.7 18.2 121.98 18.72L123.88 17.64Q123.54 16.9 122.9 16.22Q122.26 15.54 121.34 15.09Q120.42 14.64 119.18 14.64Q117.92 14.64 116.93 15.12Q115.94 15.6 115.36 16.45Q114.78 17.3 114.78 18.42Q114.78 19.4 115.16 20.09Q115.54 20.78 116.12 21.25Q116.7 21.72 117.34 22.03Q117.98 22.34 118.5 22.52Q119.38 22.84 120.06 23.17Q120.74 23.5 121.11 23.97Q121.48 24.44 121.48 25.2Q121.48 26.04 120.88 26.56Q120.28 27.08 119.32 27.08Q118.54 27.08 117.89 26.74Q117.24 26.4 116.71 25.8Q116.18 25.2 115.72 24.38ZM127.78 17.08H131.48V28.9H133.84V17.08H137.54V14.9H127.78ZM143.74 25.3H151.14L150.7 23.3H144.2ZM147.4 18.86 149.64 24.06 149.68 24.64 151.58 28.9H154.26L147.4 14.12L140.56 28.9H143.22L145.16 24.52L145.2 24ZM161.56 22.22 166 28.9H168.86L164.1 22.22ZM158.66 14.9V28.9H161.02V14.9ZM160.06 16.94H162.88Q163.7 16.94 164.3 17.22Q164.9 17.5 165.24 18.02Q165.58 18.54 165.58 19.3Q165.58 20.04 165.24 20.57Q164.9 21.1 164.3 21.37Q163.7 21.64 162.88 21.64H160.06V23.6H162.98Q164.52 23.6 165.64 23.06Q166.76 22.52 167.39 21.54Q168.02 20.56 168.02 19.24Q168.02 17.92 167.39 16.95Q166.76 15.98 165.64 15.44Q164.52 14.9 162.98 14.9H160.06ZM171.96 17.08H175.66V28.9H178.02V17.08H181.72V14.9H171.96ZM187.7 28.9H194.76V26.82H187.7ZM187.7 16.98H194.76V14.9H187.7ZM187.7 22.42H194.36V20.38H187.7ZM186.24 14.9V28.9H188.56V14.9ZM203.36 22.22 207.8 28.9H210.66L205.9 22.22ZM200.46 14.9V28.9H202.82V14.9ZM201.86 16.94H204.68Q205.5 16.94 206.1 17.22Q206.7 17.5 207.04 18.02Q207.38 18.54 207.38 19.3Q207.38 20.04 207.04 20.57Q206.7 21.1 206.1 21.37Q205.5 21.64 204.68 21.64H201.86V23.6H204.78Q206.32 23.6 207.44 23.06Q208.56 22.52 209.19 21.54Q209.82 20.56 209.82 19.24Q209.82 17.92 209.19 16.95Q208.56 15.98 207.44 15.44Q206.32 14.9 204.78 14.9H201.86Z"/></svg></a>
+        <p style="margin-top:16px;max-width:34ch">Everything you need, from day one. Starter kits for students moving to Leipzig.</p>
+        <div class="social">
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+          <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.8 2.3 4.5 5 4.8"/></svg></a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.5v.01M12 16v-5.5M12 13c0-1.6 1-2.6 2.3-2.6S16.5 11.4 16.5 13v3"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Shop</h4><ul><li><a href="#shop">Starter kits</a></li><li><a href="#bundles">Arrival bundles</a></li><li><a href="#extras">Extras</a></li><li><a href="#cart">Cart</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#how-it-works">How it works</a></li><li><a href="#about">About us</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li>hello@dormstarter.de</li><li>Leipzig, Germany</li><li>Mon–Fri, 9:00–18:00</li></ul></div>
+    </div>
+    <div class="fbot"><span>© 2026 DormStarter. All prices include VAT.</span><span>Prototype for a university entrepreneurship project. Demo store: no real orders or payments.</span></div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart" aria-hidden="true">
+  <div class="dhead"><h3>Your cart</h3><button class="iconbtn" data-close-cart aria-label="Close cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F3A2E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="dlines" id="dLines"></div>
+  <div class="dfoot" id="dFoot"></div>
+</aside>
+<div class="cartbar" id="cartBar" aria-live="polite"><span id="cartBarText"></span><a class="btn light sm" href="#cart">View cart</a></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+document.documentElement.classList.add('js');
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>'€'+n.toLocaleString('en-GB');
+const TIERS=['Essential','Comfort','Premium'];
+const CHK='<svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#E1E9DC"/><path d="M5 8.2l2 2 4-4.4" stroke="#1F3A2E" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CHKL='<svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#A9BFA0"/><path d="M5 8.2l2 2 4-4.4" stroke="#1F3A2E" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const DASH='<svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#ECEBE7"/><path d="M5.5 8h5" stroke="#9AA59F" stroke-width="1.6" stroke-linecap="round"/></svg>';
+const INFO='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F3A2E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>';
+const SH='<ellipse cx="200" cy="252" rx="150" ry="11" fill="#1F3A2E" opacity=".1"/>';
+const ART={
+sleep:`<svg viewBox="0 0 400 300" aria-hidden="true">${SH}<rect x="78" y="196" width="244" height="54" rx="20" fill="#D9CCB6"/><rect x="92" y="206" width="216" height="6" rx="3" fill="#fff" opacity=".35"/><rect x="92" y="150" width="216" height="52" rx="20" fill="#8FA98A"/><path d="M112 177h176" stroke="#7A9675" stroke-width="3" stroke-linecap="round"/><rect x="104" y="108" width="192" height="48" rx="18" fill="#FBF8F2"/><path d="M122 133h156" stroke="#E5DED2" stroke-width="3" stroke-linecap="round"/><rect x="124" y="56" width="152" height="56" rx="26" fill="#fff" stroke="#E7E0D3" stroke-width="2"/><path d="M150 72c30-5 70-5 100 0" stroke="#EFE9DE" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="282" y="150" width="14" height="40" rx="4" fill="#E2C79E"/></svg>`,
+kitchen:`<svg viewBox="0 0 400 300" aria-hidden="true">${SH}<g transform="rotate(-22 352 140)"><rect x="347" y="70" width="9" height="120" rx="4.5" fill="#C7A982"/><ellipse cx="351.5" cy="70" rx="14" ry="20" fill="#C7A982"/></g><rect x="34" y="150" width="30" height="12" rx="6" fill="#2F4A3D"/><rect x="206" y="150" width="30" height="12" rx="6" fill="#2F4A3D"/><rect x="60" y="138" width="150" height="104" rx="14" fill="#2F4A3D"/><rect x="60" y="160" width="150" height="8" fill="#fff" opacity=".07"/><rect x="50" y="128" width="170" height="16" rx="8" fill="#3A5A4A"/><path d="M66 128c10-34 128-34 138 0z" fill="#46695A"/><rect x="124" y="90" width="22" height="16" rx="6" fill="#C7A982"/><ellipse cx="292" cy="238" rx="76" ry="14" fill="#E4DCCD"/><ellipse cx="292" cy="229" rx="76" ry="14" fill="#FBF8F2" stroke="#E4DCCD" stroke-width="2"/><ellipse cx="292" cy="219" rx="76" ry="14" fill="#FBF8F2" stroke="#E4DCCD" stroke-width="2"/><ellipse cx="292" cy="219" rx="46" ry="8" fill="#F1ECE2"/><path d="M318 178h16a13 13 0 0 1 0 26h-16" fill="none" stroke="#8FA98A" stroke-width="9"/><rect x="262" y="160" width="60" height="58" rx="10" fill="#8FA98A"/><rect x="262" y="160" width="60" height="10" rx="5" fill="#A9BFA0"/></svg>`,
+bath:`<svg viewBox="0 0 400 300" aria-hidden="true">${SH}<circle cx="110" cy="206" r="42" fill="#8FA98A"/><circle cx="110" cy="206" r="27" fill="none" stroke="#7A9675" stroke-width="3"/><circle cx="110" cy="206" r="11" fill="none" stroke="#7A9675" stroke-width="3"/><circle cx="196" cy="206" r="42" fill="#E9DFCF"/><circle cx="196" cy="206" r="27" fill="none" stroke="#D6C8B1" stroke-width="3"/><circle cx="196" cy="206" r="11" fill="none" stroke="#D6C8B1" stroke-width="3"/><circle cx="153" cy="136" r="42" fill="#FBF8F2" stroke="#E7E0D3" stroke-width="2"/><circle cx="153" cy="136" r="27" fill="none" stroke="#E7E0D3" stroke-width="3"/><circle cx="153" cy="136" r="11" fill="none" stroke="#E7E0D3" stroke-width="3"/><rect x="276" y="72" width="28" height="12" rx="4" fill="#C7A982"/><rect x="300" y="74" width="22" height="6" rx="3" fill="#C7A982"/><rect x="281" y="82" width="18" height="26" fill="#1F3A2E"/><rect x="262" y="104" width="56" height="144" rx="16" fill="#1F3A2E"/><rect x="272" y="150" width="36" height="52" rx="6" fill="#A9BFA0"/><rect x="334" y="136" width="28" height="18" rx="5" fill="#8FA98A"/><rect x="326" y="150" width="44" height="98" rx="14" fill="#EDE4D5" stroke="#D9CCB6" stroke-width="2"/><rect x="334" y="184" width="28" height="30" rx="5" fill="#FBF8F2"/></svg>`,
+clean:`<svg viewBox="0 0 400 300" aria-hidden="true">${SH}<rect x="76" y="86" width="28" height="12" rx="4" fill="#1F3A2E"/><path d="M100 82h70l14 20h-24v14h-56z" fill="#1F3A2E"/><path d="M130 116q-10 14-4 28l8-2q-4-12 4-24z" fill="#1F3A2E"/><rect x="110" y="114" width="42" height="30" rx="8" fill="#8FA98A"/><rect x="86" y="138" width="90" height="110" rx="18" fill="#A9BFA0"/><rect x="100" y="168" width="62" height="50" rx="8" fill="#FBF8F2"/><path d="M112 186h38M112 198h26" stroke="#A9BFA0" stroke-width="3" stroke-linecap="round"/><rect x="206" y="206" width="100" height="42" rx="10" fill="#E8D29A"/><rect x="206" y="196" width="100" height="18" rx="7" fill="#3D6B52"/><circle cx="228" cy="232" r="3" fill="#D4B979"/><circle cx="252" cy="226" r="3" fill="#D4B979"/><circle cx="276" cy="234" r="3" fill="#D4B979"/><circle cx="292" cy="224" r="2.5" fill="#D4B979"/><rect x="330" y="112" width="28" height="22" rx="6" fill="#1F3A2E"/><rect x="318" y="130" width="52" height="118" rx="16" fill="#FBF8F2" stroke="#E3DDD1" stroke-width="2"/><rect x="328" y="168" width="32" height="62" rx="8" fill="#CFE0C9"/></svg>`,
+food:`<svg viewBox="0 0 400 300" aria-hidden="true">${SH}<rect x="76" y="82" width="28" height="22" rx="5" fill="#8FA98A"/><rect x="62" y="100" width="56" height="148" rx="18" fill="#DCE8E6" stroke="#C4D6D3" stroke-width="2"/><rect x="62" y="150" width="56" height="40" fill="#FBF8F2" opacity=".9"/><g transform="rotate(-16 216 110)"><rect x="200" y="34" width="34" height="140" rx="17" fill="#D9A35F"/><path d="M208 60l18-8M208 84l18-8M208 108l18-8" stroke="#F0C98A" stroke-width="4" stroke-linecap="round"/></g><circle cx="266" cy="112" r="22" fill="#9DB87A"/><path d="M266 92q4-10 12-10" stroke="#6F8F6A" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M140 248l10-128h140l10 128z" fill="#D8BC92"/><path d="M150 120l6-12h128l6 12z" fill="#C9A97A"/><rect x="186" y="168" width="68" height="44" rx="7" fill="#FBF8F2"/><text x="220" y="196" text-anchor="middle" font-family="Manrope,Inter,sans-serif" font-weight="800" font-size="17" fill="#1F3A2E">DS</text><rect x="300" y="140" width="64" height="108" rx="6" fill="#1F3A2E"/><circle cx="332" cy="182" r="18" fill="#E8D29A"/><rect x="312" y="212" width="40" height="5" rx="2.5" fill="#A9BFA0"/><rect x="312" y="224" width="28" height="5" rx="2.5" fill="#A9BFA0"/></svg>`,
+box:`<svg viewBox="0 0 400 300" aria-hidden="true"><ellipse cx="200" cy="262" rx="150" ry="11" fill="#1F3A2E" opacity=".12"/><polygon points="80,132 40,100 156,100 182,132" fill="#E3CBA4"/><polygon points="320,132 360,100 244,100 218,132" fill="#DEC49A"/><circle cx="130" cy="112" r="32" fill="#8FA98A"/><circle cx="130" cy="112" r="18" fill="none" stroke="#7A9675" stroke-width="3"/><rect x="160" y="70" width="110" height="56" rx="24" fill="#fff" stroke="#E7E0D3" stroke-width="2"/><g transform="rotate(12 300 100)"><rect x="286" y="46" width="26" height="100" rx="13" fill="#D9A35F"/></g><rect x="250" y="76" width="26" height="60" rx="8" fill="#1F3A2E"/><rect x="80" y="128" width="240" height="124" rx="8" fill="#D8BC92"/><rect x="80" y="128" width="240" height="16" fill="#C9A97A"/><rect x="140" y="170" width="120" height="54" rx="8" fill="#FBF8F2"/><text x="200" y="195" text-anchor="middle" font-family="Manrope,Inter,sans-serif" font-weight="800" font-size="16" fill="#1F3A2E">DormStarter</text><text x="200" y="212" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#4F6258">Everything you need</text></svg>`
+};
+const KITS=[
+{id:'sleep',name:'Sleep Kit',art:'sleep',bg:'#EDE5D7',desc:'Duvet, pillow and fresh bedding, so your first night is a good one.',prices:[29,59,99],rows:[['Pillow','1 basic','1 supportive','2 premium'],['Duvet','Basic','All-season','Premium all-season'],['Fitted sheet + duvet cover','Basic set','Cotton blend','Higher-quality cotton'],['Pillowcases','1','2','4'],['Extras','–','Mattress protector','Protector + throw blanket']]},
+{id:'kitchen',name:'Kitchen Kit',art:'kitchen',bg:'#E1E9DC',desc:'Plates, a pot and utensils to cook your first meal on day one.',prices:[25,55,109],rows:[['Plates, bowls, mugs','1 each','2 each','4 each'],['Cutlery','1 set','2 sets','4 sets'],['Cooking pot','1','1 with lid','2 with lids'],['Frying pan','–','1','1 higher-quality'],['Cooking utensils','1','3','5'],['Extras','–','Board + knife','Knife set, board, containers, colander']]},
+{id:'bathroom',name:'Bathroom Kit',art:'bath',bg:'#ECEBE7',desc:'Towels and toiletries, waiting for your first shower.',prices:[12,25,49],rows:[['Bath towels','1','2','2 premium'],['Hand towels','–','1','2'],['Toothbrush','Basic','Soft bristle','Soft bristle'],['Toothpaste','Small','Full size','Full size'],['Shampoo + body wash','Travel size','Full size','Full size'],['Extras','–','Hand soap','Hand soap, bath mat, shower caddy, toiletry bag']]},
+{id:'cleaning',name:'Cleaning & Laundry Kit',art:'clean',bg:'#E6EDE3',desc:'Everything to freshen up your room and do your first wash.',prices:[9,19,39],rows:[['Dish soap','Small','Full size','Full size'],['Sponges / cloths','1 / 1','2 / 2','3 / 4'],['Bin bags','Small roll','Full roll','Full roll'],['Laundry detergent','–','Small pack','Full-size pack'],['All-purpose cleaner','–','1','1'],['Extras','–','–','Laundry basket, brush, gloves']]},
+];
+const KIT=Object.fromEntries(KITS.map(k=>[k.id,k]));
+const BUNDLES=[
+{price:75,tag:'Smart start',blurb:'All four kits at the Essential tier. Everything you need, nothing you don’t.'},
+{price:158,tag:'Best balance',blurb:'Better bedding, a real frying pan and full-size toiletries for a comfortable start.'},
+{price:296,tag:'The full upgrade',blurb:'Premium bedding, a complete kitchen and every extra. Your room, fully set up.'}
+];
+BUNDLES.forEach((b,i)=>b.list=KITS.reduce((a,k)=>a+k.prices[i],0));
+const EXTRAS=[
+{id:'lamp',name:'LED desk lamp',desc:'Warm light, three brightness levels, USB powered.',price:15},
+{id:'adapter',name:'Universal travel adapter',desc:'Use your UK, US or other plugs with German sockets.',price:9},
+{id:'strip',name:'Power strip with USB',desc:'Four sockets and two USB ports, 1.5 m cable.',price:14},
+{id:'hangers',name:'Hanger set (10)',desc:'Slim, non-slip hangers for a tidy wardrobe.',price:7},
+{id:'rack',name:'Clothes drying rack',desc:'Foldable and compact, made for small rooms.',price:19},
+{id:'curtain',name:'Shower curtain + rings',desc:'Water-resistant, 180 × 200 cm.',price:12},
+{id:'bags',name:'Reusable shopping bags (2)',desc:'For your first trip to the supermarket.',price:5},
+{id:'guide',name:'Leipzig welcome pack',desc:'City map, transport tips and a first-week checklist.',price:4}
+];
+const EX=Object.fromEntries(EXTRAS.map(e=>[e.id,e]));
+const sel={};KITS.forEach(k=>sel[k.id]=1);
+let cart=[];
+try{cart=JSON.parse(localStorage.getItem('ds-cart')||'[]')}catch(e){cart=[]}
+if(!Array.isArray(cart))cart=[];
+cart=cart.filter(l=>l&&l.qty>0&&((l.type==='kit'&&KIT[l.id]&&TIERS[l.tier])||(l.type==='bundle'&&BUNDLES[l.tier])||(l.type==='extra'&&EX[l.id])));
+let lastOrder=null,view='home',minDate='';
+const save=()=>{try{localStorage.setItem('ds-cart',JSON.stringify(cart))}catch(e){}};
+const key=l=>l.type+':'+(l.id||'')+':'+(l.tier==null?'':l.tier);
+
+/* ---------- product rendering ---------- */
+function inclHTML(k){const t=sel[k.id];return k.rows.map(r=>r[t+1]==='–'?`<li class="no">${DASH}<span>${r[0]}: not included</span></li>`:`<li>${CHK}<span><b>${r[0]}</b> · ${r[t+1]}</span></li>`).join('')}
+function cmpHTML(k){const t=sel[k.id];return `<table class="cmp"><thead><tr><th></th>${TIERS.map((n,i)=>`<th class="${i===t?'on':''}">${n}<br>${eur(k.prices[i])}</th>`).join('')}</tr></thead><tbody>${k.rows.map(r=>`<tr><th>${r[0]}</th>${[1,2,3].map(i=>`<td class="${i-1===t?'on':''}">${r[i]}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
+function kitCard(k){const t=sel[k.id];return `<article class="card kit reveal" id="kit-${k.id}">
+<div class="kimg" style="background:${k.bg}">${ART[k.art]}</div>
+<div class="kbody"><div class="khead"><h3>${k.name}</h3><span class="price" data-price>${eur(k.prices[t])}</span></div>
+<p class="kdesc">${k.desc}</p>
+<div class="tiers" role="radiogroup" aria-label="${k.name} tier">${TIERS.map((n,i)=>`<button type="button" class="tier" role="radio" data-kit="${k.id}" data-tier="${i}" aria-checked="${i===t}"><span>${n}</span><b>${eur(k.prices[i])}</b></button>`).join('')}</div>
+<ul class="incl" data-incl aria-live="polite">${inclHTML(k)}</ul>
+<details class="cmpd"><summary>Compare all three tiers <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="scroll" data-cmp>${cmpHTML(k)}</div></details>
+<button class="btn primary wide" data-add-kit="${k.id}">Add to cart · <span data-btnp>${TIERS[t]} ${eur(k.prices[t])}</span></button>
+</div></article>`}
+function updateKit(id){const c=$('#kit-'+id);if(!c)return;const k=KIT[id],t=sel[id];
+$$('.tier',c).forEach(b=>b.setAttribute('aria-checked',String(+b.dataset.tier===t)));
+$('[data-price]',c).textContent=eur(k.prices[t]);$('[data-incl]',c).innerHTML=inclHTML(k);$('[data-cmp]',c).innerHTML=cmpHTML(k);$('[data-btnp]',c).textContent=`${TIERS[t]} ${eur(k.prices[t])}`;}
+function featCard(k){return `<article class="card kit feat reveal"><a href="#kit-${k.id}" class="kimg" style="background:${k.bg};display:block" aria-label="${k.name}">${ART[k.art]}</a>
+<div class="kbody"><h3>${k.name}</h3><p class="kdesc" style="margin-top:0">${k.desc}</p>
+<div class="from"><span class="muted" style="font-size:15px">From <b class="price" style="font-size:20px;color:var(--ink)">${eur(k.prices[0])}</b></span><a class="btn ghost sm" href="#kit-${k.id}">Choose tier</a></div></div></article>`}
+function bundleCard(b,i){const s=b.list-b.price,pct=Math.round(s/b.list*100);return `<article class="card bundle ${i===2?'prem':''} reveal">
+<span class="tag">${b.tag}</span>
+<div><h3>${TIERS[i]} Arrival Bundle</h3><p class="bsub">${b.blurb}</p></div>
+<div class="bprice"><span class="big">${eur(b.price)}</span>${s>0?`<span class="was" aria-label="Individual total ${eur(b.list)}">${eur(b.list)}</span>`:''}</div>
+${s>0?`<span class="save">You save ${eur(s)} · ${pct}%</span>`:''}
+<ul class="blist">${KITS.map(k=>`<li><span>${k.name} · ${TIERS[i]}</span><span>${eur(k.prices[i])}</span></li>`).join('')}</ul>
+<button class="btn ${i===2?'light':'primary'} wide" data-add-bundle="${i}">Add ${TIERS[i]} Bundle · ${eur(b.price)}</button></article>`}
+function extraCard(e){return `<div class="card extra reveal"><h4>${e.name}</h4><p>${e.desc}</p><div class="xrow"><span class="price">${eur(e.price)}</span><button class="btn ghost sm" data-add-extra="${e.id}">Add</button></div></div>`}
+
+/* ---------- cart logic ---------- */
+function info(l){
+ if(l.type==='kit'){const k=KIT[l.id];return {name:k.name,sub:TIERS[l.tier]+' tier',unit:k.prices[l.tier],list:null,art:k.art,bg:k.bg}}
+ if(l.type==='bundle'){const b=BUNDLES[l.tier];return {name:TIERS[l.tier]+' Arrival Bundle',sub:'All '+KITS.length+' kits · '+TIERS[l.tier],unit:b.price,list:b.list>b.price?b.list:null,art:'box',bg:'#EDE5D7'}}
+ const e=EX[l.id];return {name:e.name,sub:'Extra',unit:e.price,list:null,art:null,bg:'#E1E9DC'}}
+function totals(){let sub=0,bsave=0;
+ cart.forEach(l=>{const i=info(l);sub+=(i.list||i.unit)*l.qty;if(i.list)bsave+=(i.list-i.unit)*l.qty});
+ const sets=[];TIERS.forEach((t,ti)=>{const n=Math.min(...KITS.map(k=>{const l=cart.find(x=>x.type==='kit'&&x.id===k.id&&x.tier===ti);return l?l.qty:0}));if(n>0&&BUNDLES[ti].list>BUNDLES[ti].price){const b=BUNDLES[ti];sets.push({t,n,amt:n*(b.list-b.price)})}});
+ const setSave=sets.reduce((a,s)=>a+s.amt,0);
+ return {sub,bsave,sets,setSave,total:sub-bsave-setSave,count:cart.reduce((a,l)=>a+l.qty,0)}}
+function hint(){for(let ti=2;ti>=0;ti--){const have=KITS.filter(k=>cart.some(x=>x.type==='kit'&&x.id===k.id&&x.tier===ti));if(have.length>=2&&have.length<KITS.length&&BUNDLES[ti].list>BUNDLES[ti].price){const miss=KITS.filter(k=>!have.includes(k)).map(k=>k.name.replace(' Kit',''));const b=BUNDLES[ti];
+ return `<div class="hint">${INFO}<span>Add ${miss.join(', ')} at ${TIERS[ti]} to complete the set. The bundle price saves you ${eur(b.list-b.price)} automatically.</span></div>`}}return ''}
+function add(type,id,tier){const k=key({type,id,tier});const l=cart.find(x=>key(x)===k);if(l)l.qty++;else cart.push({type,id,tier,qty:1});save();renderCart();const b=$('#cartCount');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
+function thumb(i){return `<div class="thumb" style="background:${i.bg}">${i.art?ART[i.art]:`<span class="ini">${esc(i.name[0])}</span>`}</div>`}
+function lineHTML(l){const i=info(l),k=key(l);return `<div class="line">${thumb(i)}
+<div><div class="lname">${esc(i.name)}</div><div class="lsub">${esc(i.sub)} · ${eur(i.list||i.unit)} each</div>
+<div class="lctl"><div class="qty"><button data-q="${k}" data-d="-1" aria-label="Decrease quantity of ${esc(i.name)}">−</button><span>${l.qty}</span><button data-q="${k}" data-d="1" aria-label="Increase quantity of ${esc(i.name)}">+</button></div><button class="rm" data-rm="${k}">Remove</button></div></div>
+<div class="lprice">${eur((i.list||i.unit)*l.qty)}${i.list?`<small>Bundle ${eur(i.unit*l.qty)}</small>`:''}</div></div>`}
+function sumHTML(t){return `<div class="sum"><div><span>Subtotal (${t.count} item${t.count===1?'':'s'})</span><span>${eur(t.sub)}</span></div>
+${t.bsave?`<div class="disc"><span>Bundle discount</span><span>−${eur(t.bsave)}</span></div>`:''}
+${t.sets.map(s=>`<div class="disc"><span>Complete ${s.t} set${s.n>1?' ×'+s.n:''}: bundle price</span><span>−${eur(s.amt)}</span></div>`).join('')}
+<div><span>Delivery in Leipzig</span><span>Free</span></div>
+<div class="tot"><span>Total</span><span>${eur(t.total)}</span></div>
+${t.bsave+t.setSave?`<p class="saved">You're saving ${eur(t.bsave+t.setSave)} with bundle pricing.</p>`:''}<p class="muted">Prices include VAT.</p></div>`}
+const EMPTY=`<div class="empty"><div class="art">${ART.box}</div><h3>Your cart is empty</h3><p>Start with a kit or a complete bundle.</p><a class="btn primary" href="#shop">Browse starter kits</a></div>`;
+function renderCart(){const t=totals(),has=cart.length>0;
+ const b=$('#cartCount');b.textContent=t.count;b.hidden=!t.count;
+ $('#dLines').innerHTML=has?cart.map(lineHTML).join('')+hint():EMPTY;
+ $('#dFoot').innerHTML=has?sumHTML(t)+`<div class="btns"><a class="btn ghost sm" href="#cart">View cart</a><a class="btn primary sm" href="#checkout">Checkout</a></div>`:'';
+ $('#dFoot').hidden=!has;
+ $('#cartLines').innerHTML=has?cart.map(lineHTML).join('')+hint():EMPTY;
+ $('#cartSide').innerHTML=has?`<h3 style="margin-bottom:18px">Order summary</h3>${sumHTML(t)}<a class="btn primary wide" href="#checkout" style="margin-top:20px">Continue to checkout</a><a class="btn ghost wide" href="#shop" style="margin-top:10px">Keep shopping</a>`:`<h3>Order summary</h3><p class="muted" style="margin-top:10px">Nothing here yet.</p>`;
+ $('#coSide').innerHTML=has?`<h3 style="margin-bottom:6px">Your order</h3><div class="oitems">${cart.map(l=>{const i=info(l);return `<div><span>${l.qty} × ${esc(i.name)}${l.type==='kit'?' · '+TIERS[l.tier]:''}</span><span>${eur((i.list||i.unit)*l.qty)}</span></div>`}).join('')}</div><div style="margin-top:16px">${sumHTML(t)}</div><a href="#cart" class="muted" style="display:inline-block;margin-top:14px">Edit cart</a>`:'';
+ $('#coWrap').hidden=!has;$('#coEmpty').hidden=has;$('#coEmpty').innerHTML=has?'':`<div class="panel">${EMPTY}</div>`;
+ $('#cartBarText').innerHTML=`<b>${t.count} item${t.count===1?'':'s'}</b> · ${eur(t.total)}`;
+ $('#cartBar').classList.toggle('show',view==='shop'&&has);
+}
+function openCart(){document.body.classList.add('cart-open');$('#drawer').setAttribute('aria-hidden','false');setTimeout(()=>$('[data-close-cart]').focus(),50)}
+function closeCart(){document.body.classList.remove('cart-open');$('#drawer').setAttribute('aria-hidden','true')}
+let tt;function toast(m){const el=$('#toast');el.innerHTML=CHK+'<span>'+esc(m)+'</span>';el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),2200)}
+function afterAdd(m){toast(m);if(view!=='cart'&&view!=='checkout')openCart()}
+
+/* ---------- routing ---------- */
+const VIEWS=['home','shop','how-it-works','about','contact','cart','checkout','order-confirmed'];
+const TITLES={home:'DormStarter · Starter Kits',shop:'Shop Kits · DormStarter','how-it-works':'How It Works · DormStarter',about:'About Us · DormStarter',contact:'Contact · DormStarter',cart:'Cart · DormStarter',checkout:'Checkout · DormStarter','order-confirmed':'Order Confirmed · DormStarter'};
+function route(){let h=decodeURIComponent(location.hash.slice(1))||'home',target=null;
+ if(h==='bundles'||h==='extras'||h.startsWith('kit-')){target=h;h='shop'}
+ if(!VIEWS.includes(h))h='home';
+ if(h==='order-confirmed'&&!lastOrder)h='home';
+ view=h;$$('.view').forEach(v=>v.classList.toggle('on',v.dataset.view===h));
+ $$('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===h));
+ document.title=TITLES[h];closeCart();closeMenu();
+ if(h==='order-confirmed')renderConfirm();
+ renderCart();
+ const el=target&&document.getElementById(target);
+ if(el)requestAnimationFrame(()=>el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}));
+ else window.scrollTo(0,0);
+ reveal();}
+function closeMenu(){$('#links').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded','false')}
+
+/* ---------- reveal ---------- */
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -6% 0px'}):null;
+function reveal(){$$('.reveal:not(.in)').forEach(el=>io?io.observe(el):el.classList.add('in'))}
+
+/* ---------- confirmation ---------- */
+function fmtDate(v){return new Date(v+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+function renderConfirm(){const o=lastOrder;if(!o)return;const first=o.name.trim().split(/\s+/)[0];
+ const addr=[o.residence,o.street+(o.room?', '+o.room:''),o.zip+' Leipzig'].filter(Boolean).map(esc).join('<br>');
+ $('#confirmBody').innerHTML=`<div class="ctop"><div class="chk"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#1F3A2E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+ <h1>Thank you, ${esc(first)}! Your order is confirmed.</h1>
+ <p class="lead">Your essentials will be packed in Leipzig and waiting for you at your new home.</p>
+ <span class="onum">Order ${o.no}</span></div>
+ <div class="ogrid">
+  <div class="panel"><span>Delivery date</span><b>${fmtDate(o.date)}</b><b style="font-weight:500;color:var(--ink2)">${esc(o.slot)}</b></div>
+  <div class="panel"><span>Delivering to</span><b>${addr}</b></div>
+  <div class="panel"><span>Confirmation for</span><b>${esc(o.email)}</b></div>
+ </div>
+ <div class="two" style="margin-top:14px">
+  <div class="panel"><h3>Order summary</h3><div class="oitems" style="margin:10px 0 16px">${o.lines.map(l=>`<div><span>${l.qty} × ${esc(l.name)}${l.tier?' · '+l.tier:''}</span><span>${eur(l.amt)}</span></div>`).join('')}</div>${sumHTML(o.t)}
+  ${o.notes?`<p class="muted" style="margin-top:14px"><b>Special requests:</b> ${esc(o.notes)}</p>`:''}</div>
+  <div class="panel"><h3>What happens next</h3><ol class="tl">
+   <li class="done"><span class="d"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>Order received</b><span>Today</span></div></li>
+   <li><span class="d"></span><div><b>We pack your box</b><span>At our Leipzig hub, before your delivery date</span></div></li>
+   <li><span class="d"></span><div><b>Delivery to your accommodation</b><span>${fmtDate(o.date)} · ${esc(o.slot)}</span></div></li>
+   <li><span class="d"></span><div><b>Arrive and settle in</b><span>Unpack, make your bed, welcome home</span></div></li>
+  </ol></div>
+ </div>
+ <div class="ctas" style="justify-content:center;margin-top:36px"><a class="btn primary" href="#shop">Continue shopping</a><a class="btn ghost" href="#home">Back to home</a></div>
+ <div class="notice" style="margin-top:30px;justify-content:center"><span>This was a demonstration order for a university project prototype. No payment was taken, no email was sent and nothing will be delivered.</span></div>`}
+
+/* ---------- init content ---------- */
+$('#kitGrid').innerHTML=KITS.map(kitCard).join('');
+$('#featured').innerHTML=KITS.slice(0,3).map(featCard).join('');
+$('#bundleGrid').innerHTML=BUNDLES.map(bundleCard).join('');
+$('#extraGrid').innerHTML=EXTRAS.map(extraCard).join('');
+$('#cartExtras').innerHTML=EXTRAS.slice(0,4).map(extraCard).join('');
+$$('[data-art]').forEach(el=>el.innerHTML=ART[el.dataset.art]);
+$$('.ticks').forEach(u=>u.innerHTML=u.innerHTML.replaceAll('${tickL}',CHKL).replaceAll('${tick}',CHK));
+{const d=new Date();d.setDate(d.getDate()+3);const p=n=>String(n).padStart(2,'0');minDate=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;const m=new Date();m.setDate(m.getDate()+240);$('#coDate').min=minDate;$('#coDate').max=`${m.getFullYear()}-${p(m.getMonth()+1)}-${p(m.getDate())}`}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');
+ if(a){const h=a.getAttribute('href');if(h===location.hash||(h==='#home'&&!location.hash)){e.preventDefault();route()}return}
+ const b=e.target.closest('button');if(!b)return;
+ const d=b.dataset;
+ if(d.kit&&d.tier!=null){sel[d.kit]=+d.tier;updateKit(d.kit);return}
+ if(d.addKit){const k=KIT[d.addKit],t=sel[d.addKit];add('kit',d.addKit,t);afterAdd(`${k.name} · ${TIERS[t]} added to cart`);return}
+ if(d.addBundle!=null){const i=+d.addBundle;add('bundle',null,i);afterAdd(`${TIERS[i]} Arrival Bundle added to cart`);return}
+ if(d.addExtra){add('extra',d.addExtra,null);toast(`${EX[d.addExtra].name} added`);$$(`[data-add-extra="${d.addExtra}"]`).forEach(x=>{x.textContent='Added';setTimeout(()=>x.textContent='Add',1500)});return}
+ if(d.q){const l=cart.find(x=>key(x)===d.q);if(l){l.qty+=+d.d;if(l.qty<1)cart=cart.filter(x=>x!==l)}save();renderCart();return}
+ if(d.rm){cart=cart.filter(x=>key(x)!==d.rm);save();renderCart();toast('Item removed');return}
+ if(b.hasAttribute('data-open-cart')){openCart();return}
+ if(b.hasAttribute('data-close-cart')){closeCart();return}
+ if(b.id==='menuBtn'){const o=$('#links').classList.toggle('open');b.setAttribute('aria-expanded',String(o))}
+});
+$('#scrim').addEventListener('click',closeCart);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCart();closeMenu()}});
+window.addEventListener('hashchange',route);
+const hdr=$('#top');window.addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>8),{passive:true});
+
+/* checkout */
+const co=$('#coForm');
+co.addEventListener('input',e=>{const w=e.target.closest('.f');if(w)w.classList.remove('err')});
+co.addEventListener('submit',e=>{e.preventDefault();if(!cart.length)return;
+ const F=co.elements;let first=null;
+ const checks=[['name',v=>v.trim().length>=2,'Please enter your full name.'],['email',v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),'Please enter a valid email address.'],['street',v=>v.trim().length>=3,'Please enter your street and house number.'],['zip',v=>/^04\d{3}$/.test(v.trim()),'Please enter a Leipzig postcode (starts with 04, e.g. 04103).'],['date',v=>!!v&&v>=minDate,'Please choose a delivery date at least 3 days from today.']];
+ checks.forEach(([n,test,msg])=>{const inp=F[n],w=inp.closest('.f'),ok=test(inp.value);w.classList.toggle('err',!ok);$('.em',w).textContent=msg;if(!ok&&!first)first=inp});
+ if(first){first.focus();return}
+ const t=totals();
+ lastOrder={no:'DS-'+new Date().getFullYear()+'-'+Math.floor(10000+Math.random()*90000),name:F.name.value.trim(),email:F.email.value.trim(),residence:F.residence.value.trim(),street:F.street.value.trim(),room:F.room.value.trim(),zip:F.zip.value.trim(),date:F.date.value,slot:F.slot.value,notes:F.notes.value.trim(),
+  lines:cart.map(l=>{const i=info(l);return {name:i.name,tier:l.type==='kit'?TIERS[l.tier]:'',qty:l.qty,amt:(i.list||i.unit)*l.qty}}),t};
+ const btn=$('#placeBtn');btn.disabled=true;btn.innerHTML='<span class="spin"></span>Placing your order…';
+ setTimeout(()=>{cart=[];save();co.reset();btn.disabled=false;btn.textContent='Place Demo Order';location.hash='order-confirmed'},1100);
+});
+
+/* contact */
+const cf=$('#contactForm');
+cf.addEventListener('input',e=>{const w=e.target.closest('.f');if(w)w.classList.remove('err')});
+cf.addEventListener('submit',e=>{e.preventDefault();const F=cf.elements;let first=null;
+ [['cname',v=>v.trim().length>=2],['cemail',v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())],['cmsg',v=>v.trim().length>=5]].forEach(([n,t])=>{const inp=F[n],ok=t(inp.value);inp.closest('.f').classList.toggle('err',!ok);if(!ok&&!first)first=inp});
+ if(first){first.focus();return}
+ const ok=$('#contactOk');ok.textContent=`Thanks, ${F.cname.value.trim().split(/\s+/)[0]}! In the live store our Leipzig team would reply within one working day. This is a demo, so your message was not sent anywhere.`;ok.classList.add('show');cf.reset();
+});
+
+route();
+}
+</script>
+</body>
+</html>
